@@ -49,7 +49,7 @@
         .main-content { margin-left: 60px; padding: 2rem 2.5rem; width: calc(100% - 60px); }
 
         /* 巨大的自我介绍 (Hero Section) */
-        .hero { margin-bottom: 5rem; max-width: 1200px; }
+        .hero { margin-bottom: 5rem; max-width: 980px; }
         .hero h1 { font-size: clamp(2.1rem, 4.4vw, 4.1rem); font-weight: 400; letter-spacing: -0.03em; line-height: 1.05; }
 
         /* Hero 文本末尾的 Resume 按钮样式 */
@@ -249,7 +249,6 @@
             width: 86%; height: auto; object-fit: contain;
             transform: translateX(-50%) rotate(-2deg);
             border: none; background: transparent;
-            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.35));
             box-shadow: none; pointer-events: none;
         }
 
@@ -485,7 +484,26 @@
         }
     </style>
 </head>
-<body class="lang-zh">
+<body class="lang-zh cover-lock">
+
+    <!-- ===== 封面页：游戏开始画面 ===== -->
+    <div id="cover" role="dialog" aria-label="Portfolio cover">
+        <canvas id="cover-shapes" aria-hidden="true"></canvas>
+        <div class="cover-stage">
+            <h1 class="cover-hello"><span id="scramble-hello">Hi! 你好</span></h1>
+            <p class="cover-intro"><span id="scramble-intro" data-en="I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。">I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life.</span></p>
+            <div class="cover-actions">
+                <div class="cover-lang" role="group" aria-label="Language">
+                    <button type="button" id="cover-lang-zh">中</button>
+                    <button type="button" id="cover-lang-en">EN</button>
+                </div>
+                <button type="button" id="cover-enter">
+                    <span data-en="Enter Portfolio" data-zh="进入作品集">进入作品集</span><span class="cover-arrow">-&gt;</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
 
     <div class="container">
         <nav class="sidebar">
@@ -505,11 +523,7 @@
 
         <main class="main-content">
             
-            <section class="hero">
-                <h1>
-                    <span data-en="Hi! I'm a multidisciplinary designer & illustrator. I explore the intersection of interactive technology, speculative narratives, and user experience. I also excel at harnessing AI tools to bring my creative inspirations to life." data-zh="你好！我是一名多学科设计师与插画师。我致力于探索交互技术、推测性叙事与用户体验的交汇点，并擅长利用 AI 工具将创意灵感转化为现实。">Hi! I'm a multidisciplinary designer & illustrator. I explore the intersection of interactive technology, speculative narratives, and user experience. I also excel at harnessing AI tools to bring my creative inspirations to life.</span>
-                </h1>
-            </section>
+            
 
             <div class="category-filters" id="works">
                 <div class="filter-tab active" data-target="interactive" style="text-transform:none;" data-en="Vibecoding" data-zh="Vibecoding">Vibecoding</div>
@@ -523,11 +537,11 @@
 
                     <a class="vibe-cat" href="project-laideji.html">
                         <div class="vibe-cat-collage c1">
-                            <img src="assets/laideji-cover.jpg" alt="" loading="lazy">
+                            <img src="assets/ai-product-cover.jpg" alt="" loading="lazy">
                         </div>
                         <div class="vibe-cat-body">
                             <div>
-                                <span class="vibe-cat-name" data-en="AI-Native" data-zh="AI 原生">AI-Native</span>
+                                <span class="vibe-cat-name" data-en="AI Product" data-zh="AI 产品">AI Product</span>
                                 <span class="vibe-cat-sub" data-en="1 product" data-zh="1 个产品">1 product</span>
                             </div>
                             <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="查看 -&gt;">Open -&gt;</span>
@@ -563,11 +577,41 @@
                         </div>
                     </button>
 
+                    <a class="vibe-cat" href="project-motion.html">
+                        <div class="vibe-cat-collage c1">
+                            <img src="assets/md-cover.jpg" alt="" loading="lazy">
+                        </div>
+                        <div class="vibe-cat-body">
+                            <div>
+                                <span class="vibe-cat-name" data-en="Motion Design" data-zh="动态设计">Motion Design</span>
+                                <span class="vibe-cat-sub" data-en="Cavalry · Claude Code assisted" data-zh="Cavalry 制作 · Claude Code 辅助">Cavalry · Claude Code assisted</span>
+                            </div>
+                            <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="查看 -&gt;">Open -&gt;</span>
+                        </div>
+                    </a>
+
                 </div>
             </div>
 
             <div class="category-content" id="brand">
                 <section class="project-list">
+
+                    <article class="project-item">
+                        <div class="project-info">
+                            <div class="project-tags">
+                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
+                                <span>/</span>
+                                <span data-en="BRAND IDENTITY & EVENT VISUALS" data-zh="品牌视觉与快闪设计">BRAND IDENTITY & EVENT VISUALS</span>
+                                <span class="tag-award" data-en="AWARD" data-zh="获奖">AWARD</span>
+                            </div>
+                            <h2 class="project-title"><a href="project-wks.html" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 & 快闪活动视觉">Wukuaishi Community Rebranding</a></h2>
+                            <p class="project-desc" data-en="Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon." data-zh="白金国际设计大赛优秀奖。<br><br>在城市“存量更新”的背景下，本项目旨在为成都五块石社区进行视觉系统改造与品牌重塑。通过利用现有公共空间，寻找“视觉噪音”与“市井烟火气”的平衡点。这是一场集合居民、游客、设计师发掘在地文化的“探险”，旨在打造一个日常、开放、可更新的社区新生态。">Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon.</p>
+                            <a href="project-wks.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
+                        </div>
+                        <div class="project-media">
+                            <a href="project-wks.html" class="media-link"><img src="assets/wks.png" alt="Wukuaishi Community"></a>
+                        </div>
+                    </article>
 
                     <article class="project-item">
                         <div class="project-info">
@@ -584,23 +628,6 @@
                             <a href="project-meituan.html" class="media-link">
                                 <img src="assets/meituan-autumn.png" alt="美团秋游季 3D 主视觉">
                             </a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                                <span>/</span>
-                                <span data-en="BRAND IDENTITY & EVENT VISUALS" data-zh="品牌视觉与快闪设计">BRAND IDENTITY & EVENT VISUALS</span>
-                                <span class="tag-award" data-en="AWARD" data-zh="获奖">AWARD</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-wks.html" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 & 快闪活动视觉">Wukuaishi Community Rebranding</a></h2>
-                            <p class="project-desc" data-en="Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon." data-zh="白金国际设计大赛优秀奖。<br><br>在城市“存量更新”的背景下，本项目旨在为成都五块石社区进行视觉系统改造与品牌重塑。通过利用现有公共空间，寻找“视觉噪音”与“市井烟火气”的平衡点。这是一场集合居民、游客、设计师发掘在地文化的“探险”，旨在打造一个日常、开放、可更新的社区新生态。">Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon.</p>
-                            <a href="project-wks.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-wks.html" class="media-link"><img src="assets/wks.png" alt="Wukuaishi Community"></a>
                         </div>
                     </article>
 
@@ -1474,5 +1501,463 @@
     <footer style="text-align:center;padding:1.9rem 1rem;background:#f4f4f4;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
+
+    <!-- 介绍文字悬停乱码解码效果（参考 Pinty 标题动效） -->
+    <style>
+        #scramble-intro .sc-ch, #scramble-hello .sc-ch { display:inline-block; text-align:center; }
+        .hero { cursor:crosshair; }
+    </style>
+    <script>
+    (function () {
+        var el = document.getElementById('scramble-intro');
+        var helloEl = document.getElementById('scramble-hello');
+        if (!el) return;
+        var glyphsZh = '＊＄＃＠％＆<>／＼!?✦◆●▲';
+        var glyphsEn = '*$#@%&<>/\\!?✦◆●▲';
+        var colors = ['#ff2e63', '#0091ff', '#ff8c00', '#7b5cff', '#00a878'];
+        var spans = [];
+        function isZh() { return document.body.classList.contains('lang-zh'); }
+        function buildOne(target, fixedText) {
+            var text = fixedText || target.textContent;
+            target.innerHTML = '';
+            var out = [], wrap = null;
+            Array.from(text).forEach(function (ch) {
+                var s = document.createElement('span');
+                s.className = 'sc-ch';
+                s.textContent = ch;
+                s.dataset.ch = ch;
+                if (/[\u4e00-\u9fff，。！、]/.test(ch)) s.style.width = '1em';
+                if (ch === ' ') s.style.width = '0.3em';
+                /* 标点跟前一个字绑在一起换行，不落在行首 */
+                if (/[，。！、,.!]/.test(ch) && wrap) {
+                    wrap.appendChild(s);
+                } else {
+                    wrap = document.createElement('span');
+                    wrap.style.whiteSpace = 'nowrap';
+                    wrap.appendChild(s);
+                    target.appendChild(wrap);
+                }
+                out.push(s);
+            });
+            return out;
+        }
+        function build() {
+            spans = buildOne(el);
+            if (helloEl) spans = spans.concat(buildOne(helloEl, 'Hi! 你好'));
+        }
+        function scrambleAt(x, y) {
+            var set = isZh() ? glyphsZh : glyphsEn;
+            spans.forEach(function (s) {
+                if (/[\s，。！、,.!]/.test(s.dataset.ch)) return;
+                var r = s.getBoundingClientRect();
+                var dx = r.left + r.width / 2 - x;
+                var dy = r.top + r.height / 2 - y;
+                if (Math.sqrt(dx * dx + dy * dy) < 95 && Math.random() < 0.85) {
+                    s.textContent = set[Math.floor(Math.random() * set.length)];
+                    s.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    clearTimeout(s._t);
+                    s._t = setTimeout(function () {
+                        s.textContent = s.dataset.ch;
+                        s.style.color = '';
+                    }, 260 + Math.random() * 520);
+                }
+            });
+        }
+        var last = 0;
+        var hero = el.closest('.cover-stage') || el;
+        hero.addEventListener('pointermove', function (e) {
+            var now = Date.now();
+            if (now - last < 40) return;
+            last = now;
+            scrambleAt(e.clientX, e.clientY);
+        });
+        hero.addEventListener('pointerdown', function (e) { scrambleAt(e.clientX, e.clientY); });
+        // 中英切换会重写文字，切换后重新拆字
+        var checkbox = document.getElementById('lang-checkbox');
+        if (checkbox) checkbox.addEventListener('change', function () { setTimeout(build, 30); });
+        // 等原站语言初始化完成后再拆字
+        setTimeout(build, 60);
+    })();
+    </script>
+
+    <style>
+        /* 封面页：沿用原站风格（#f4f4f4 底、Helvetica、黑白描边、胶囊/圆角按钮） */
+        body.cover-lock { overflow: hidden; }
+        #cover {
+            position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 500;
+            background: #f4f4f4; color: #111;
+            display: flex; flex-direction: column; overflow: hidden;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1), visibility .65s;
+        }
+        #cover { transition: transform 1.05s cubic-bezier(.65,0,.25,1); will-change: transform; }
+        #cover.leaving { transform: translateY(-100%); pointer-events: none; }
+        #cover-shapes.exit-layer { position: fixed; inset: 0; z-index: 501; pointer-events: none; }
+        /* 长页感：作品集先停在封面正下方一整屏处，点击后与封面同速一起上移 */
+        .main-content, .sidebar { transition: transform 1.05s cubic-bezier(.65,0,.25,1); will-change: transform; }
+        body.cover-lock .main-content, body.cover-lock .sidebar { transform: translateY(100vh); }
+        body.entered .main-content, body.entered .sidebar { transform: translateY(0); }
+        #cover-shapes { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+        .cover-stage {
+            position: relative; z-index: 1; pointer-events: none;
+            flex: 1; display: flex; flex-direction: column;
+            align-items: center; justify-content: center; text-align: center;
+            padding: 2rem clamp(1.25rem, 6vw, 2.5rem) 9vh;
+        }
+        .cover-hello {
+            margin: 0; font-size: 2.55rem; font-weight: 400; white-space: nowrap;
+            letter-spacing: -0.02em; line-height: 1.4;
+        }
+        .cover-intro {
+            margin: 1.4rem 0 0; width: min(760px, 88vw); text-wrap: balance;
+            font-size: 1.28rem; font-weight: 400;
+            letter-spacing: 0; line-height: 1.65;
+        }
+        .cover-actions { display: flex; gap: 16px; margin-top: 2.6rem; flex-wrap: wrap; justify-content: center; }
+        .cover-lang {
+            display: flex; align-items: center; gap: 4px; padding: 5px;
+            background: #e5e5e5; border: 1px solid #d2d2d2; border-radius: 14px; height: 48px;
+        }
+        .cover-lang button {
+            border: 0; background: transparent; color: #555; cursor: pointer;
+            font-family: inherit; font-size: 1rem; font-weight: 500;
+            padding: 0 20px; height: 36px; border-radius: 10px;
+            transition: background .2s ease, color .2s ease;
+        }
+        .cover-lang button.on { background: #111; color: #fff; }
+        #cover-enter {
+            height: 48px; padding: 0 30px; border: 2px solid #111; border-radius: 14px; cursor: pointer;
+            background: transparent; color: #111; font-family: monospace; font-size: 1.05rem;
+            text-transform: uppercase; display: inline-flex; align-items: center; gap: 12px;
+            transition: background .3s ease, color .3s ease;
+        }
+        #cover-enter:hover { background: #111; color: #fff; }
+        .cover-actions, .cover-intro, .cover-hello { pointer-events: auto; }
+        .cover-foot {
+            position: relative; z-index: 1; pointer-events: none;
+            text-align: center; padding: 0 20px 2rem;
+            font-family: monospace; font-size: .72rem; text-transform: uppercase;
+            letter-spacing: .06em; color: #999;
+        }
+        @media (max-width: 768px) {
+            .cover-stage { padding: 1.5rem 1.25rem 9vh; }
+            .cover-intro { width: min(560px, 86vw); line-height: 1.75; }
+            .cover-actions { margin-top: 2.5rem; }
+            .cover-lang button { padding: 0 20px; }
+            #cover-enter { padding: 0 28px; }
+        }
+
+        /* 按钮统一：白色圆角矩形，未选白底、选中/悬停黑底（去掉线框胶囊） */
+        .nav-pill { border: 1px solid #e2e2e2; border-radius: 12px; background: #fff; }
+        .nav-pill:hover { background: #111; color: #fff; border-color: #111; }
+        .filter-tab { background: #fff; border: 1px solid #e2e2e2; border-radius: 12px; color: #555; }
+        .filter-tab.active, .filter-tab:hover { background: #111; color: #fff; border-color: #111; }
+        .vibe-cat-enter { background: #fff; border: 1px solid #e2e2e2; border-radius: 10px; }
+        .vibe-cat:hover .vibe-cat-enter { background: #111; color: #fff; border-color: #111; }
+        .hero-resume-btn { background: #fff; border: 1px solid #e2e2e2; border-radius: 14px; }
+        .hero-resume-btn:hover { background: #111; color: #fff; border-color: #111; }
+        #cover-enter { background: #fff; border: 1px solid #e2e2e2; }
+        #cover-enter:hover { background: #111; color: #fff; border-color: #111; }
+    </style>
+
+    <script>
+    (function () {
+        var cover = document.getElementById('cover');
+        var checkbox = document.getElementById('lang-checkbox');
+        var btnZh = document.getElementById('cover-lang-zh');
+        var btnEn = document.getElementById('cover-lang-en');
+        function syncLangButtons() {
+            var zh = document.body.classList.contains('lang-zh');
+            btnZh.classList.toggle('on', zh);
+            btnEn.classList.toggle('on', !zh);
+        }
+        function setLang(zh) {
+            if (!checkbox) return;
+            if (checkbox.checked !== zh) {
+                checkbox.checked = zh;
+                checkbox.dispatchEvent(new Event('change'));
+            }
+            setTimeout(syncLangButtons, 40);
+        }
+        btnZh.addEventListener('click', function () { setLang(true); });
+        btnEn.addEventListener('click', function () { setLang(false); });
+        if (checkbox) checkbox.addEventListener('change', function () { setTimeout(syncLangButtons, 40); });
+        setTimeout(syncLangButtons, 80);
+
+        function enter() {
+            if (!cover || cover.classList.contains('leaving')) return;
+            if (window.__shapesExit) window.__shapesExit();
+            document.body.classList.add('entered');
+            cover.classList.add('leaving');
+            window.scrollTo(0, 0);
+            setTimeout(function () {
+                document.body.classList.remove('cover-lock');
+                document.body.classList.remove('entered');
+                window.scrollTo(0, 0);
+            }, 1080);
+            setTimeout(function () { cover.remove(); }, 1750);
+        }
+        document.getElementById('cover-enter').addEventListener('click', enter);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && document.body.classList.contains('cover-lock')) enter();
+        });
+    })();
+    </script>
+
+    <script>
+    (function () {
+        var canvas = document.getElementById('cover-shapes');
+        var cover = document.getElementById('cover');
+        if (!canvas || !cover) return;
+        var ctx = canvas.getContext('2d');
+        var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var bodies = [], mouse = { x: -9999, y: -9999 };
+        var drag = null, spawnTimer = 0, last = performance.now(), running = true, exiting = false;
+        var palette = ['#3c82f6', '#eb4699', '#f19c38', '#ea4044', '#8a5cf6', '#54b9a7', '#ed712e', '#5bc67a'];
+        var kinds = ['circle', 'triangle', 'pentagon', 'flower'];
+        var MAX = 48;
+
+        function targetCount() { return W < 640 ? 15 : (W < 1000 ? 24 : 34); }
+        function baseRadius() { return W < 640 ? 24 : (W < 1000 ? 33 : 42); }
+        var lastBase = null;
+        function resize() {
+            W = cover.clientWidth; H = cover.clientHeight;
+            canvas.width = W * dpr; canvas.height = H * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            var base = baseRadius();
+            if (lastBase && base !== lastBase) {
+                var ratio = base / lastBase;
+                bodies.forEach(function (b) {
+                    b.r = Math.max(16, b.r * ratio);
+                    b.sleep = false; b.sleepTimer = 0;
+                });
+            }
+            lastBase = base;
+            bodies.forEach(function (b) {
+                b.x = Math.max(b.r, Math.min(W - b.r, b.x));
+                b.y = Math.min(H - b.r, b.y);
+            });
+        }
+        function spawn(x, y) {
+            if (bodies.length >= MAX) return;
+            var r = baseRadius() + Math.random() * (W < 640 ? 10 : 16);
+            bodies.push({
+                x: x != null ? x : r + Math.random() * Math.max(1, W - 2 * r),
+                y: y != null ? y : -r - Math.random() * 160,
+                vx: (Math.random() - 0.5) * 60, vy: Math.random() * 40,
+                r: r, angle: Math.random() * Math.PI * 2,
+                va: (Math.random() - 0.5) * 1.6,
+                kind: kinds[Math.floor(Math.random() * kinds.length)],
+                color: (Math.random() < 0.05 ? '#906a44' : palette[Math.floor(Math.random() * palette.length)]),
+                follow: Math.random() < 0.4, born: performance.now(),
+                flip: Math.random() * Math.PI * 2, vflip: (Math.random() - 0.5) * 7,
+                eyeX: 0, eyeY: 0,
+                idleX: (Math.random() - 0.5) * 0.22, idleY: (Math.random() - 0.5) * 0.22,
+                blinkAt: performance.now() + 1200 + Math.random() * 4200,
+                sleep: false, sleepTimer: 0, supported: false
+            });
+        }
+        function step(dt) {
+            var g = 1900;
+            bodies.forEach(function (b) {
+                b.supported = false;
+                if (b.sleep && !(drag && drag.b === b)) return;
+                if (drag && drag.b === b) { b.sleep = false; return; }
+                b.vy += g * dt;
+                b.x += b.vx * dt; b.y += b.vy * dt; b.angle += b.va * dt;
+                if (b.x < b.r) { b.x = b.r; b.vx = Math.abs(b.vx) * 0.5; b.va *= 0.8; }
+                if (b.x > W - b.r) { b.x = W - b.r; b.vx = -Math.abs(b.vx) * 0.5; b.va *= 0.8; }
+                if (!exiting && b.y > H - b.r) {
+                    b.y = H - b.r; b.supported = true;
+                    b.vy = Math.abs(b.vy) > 420 ? -b.vy * 0.18 : 0;
+                    b.vx *= 0.86; b.va *= 0.7;
+                }
+            });
+            for (var iter = 0; iter < 3; iter++) {
+                for (var i = 0; i < bodies.length; i++) {
+                    for (var j = i + 1; j < bodies.length; j++) {
+                        var a = bodies[i], c = bodies[j];
+                        if (a.sleep && c.sleep) continue;
+                        var dx = c.x - a.x, dy = c.y - a.y;
+                        var min = (a.r + c.r) * 0.94;
+                        var d2 = dx * dx + dy * dy;
+                        if (d2 > 0.01 && d2 < min * min) {
+                            var d = Math.sqrt(d2), nx = dx / d, ny = dy / d;
+                            var overlap = min - d;
+                            var aFixed = a.sleep || (drag && drag.b === a);
+                            var cFixed = c.sleep || (drag && drag.b === c);
+                            if (!aFixed && !cFixed) {
+                                a.x -= nx * overlap / 2; a.y -= ny * overlap / 2;
+                                c.x += nx * overlap / 2; c.y += ny * overlap / 2;
+                            } else if (aFixed && !cFixed) {
+                                c.x += nx * overlap; c.y += ny * overlap;
+                            } else if (!aFixed && cFixed) {
+                                a.x -= nx * overlap; a.y -= ny * overlap;
+                            }
+                            if (ny < -0.3) c.supported = true;
+                            if (ny > 0.3) a.supported = true;
+                            var rvx = c.vx - a.vx, rvy = c.vy - a.vy;
+                            var vn = rvx * nx + rvy * ny;
+                            if (vn < -260) { a.sleep = false; c.sleep = false; a.sleepTimer = 0; c.sleepTimer = 0; }
+                            if (vn < 0) {
+                                var imp = -(1 + 0.08) * vn / 2;
+                                if (!aFixed) { a.vx -= imp * nx; a.vy -= imp * ny; a.va *= 0.86; }
+                                if (!cFixed) { c.vx += imp * nx; c.vy += imp * ny; c.va *= 0.86; }
+                            }
+                        }
+                    }
+                }
+            }
+            bodies.forEach(function (b) {
+                if (b.sleep || (drag && drag.b === b)) return;
+                var speed = Math.sqrt(b.vx * b.vx + b.vy * b.vy);
+                if (b.supported && speed < 45 && Math.abs(b.va) < 0.35) {
+                    b.vx *= 0.8; b.va *= 0.8;
+                    b.sleepTimer += dt;
+                    if (b.sleepTimer > 0.3) {
+                        b.sleep = true; b.vx = 0; b.vy = 0; b.va = 0;
+                    }
+                } else {
+                    b.sleepTimer = 0;
+                }
+            });
+        }
+        function roundedPoly(n, radius, corner) {
+            var pts = [];
+            for (var i = 0; i < n; i++) {
+                var a = -Math.PI / 2 + i * Math.PI * 2 / n;
+                pts.push([Math.cos(a) * radius, Math.sin(a) * radius]);
+            }
+            for (var j = 0; j < n; j++) {
+                var prev = pts[(j + n - 1) % n], cur = pts[j], next = pts[(j + 1) % n];
+                var v1x = prev[0] - cur[0], v1y = prev[1] - cur[1];
+                var v2x = next[0] - cur[0], v2y = next[1] - cur[1];
+                var l1 = Math.sqrt(v1x * v1x + v1y * v1y), l2 = Math.sqrt(v2x * v2x + v2y * v2y);
+                var p1 = [cur[0] + v1x / l1 * corner, cur[1] + v1y / l1 * corner];
+                var p2 = [cur[0] + v2x / l2 * corner, cur[1] + v2y / l2 * corner];
+                if (j === 0) ctx.moveTo(p1[0], p1[1]); else ctx.lineTo(p1[0], p1[1]);
+                ctx.quadraticCurveTo(cur[0], cur[1], p2[0], p2[1]);
+            }
+            ctx.closePath();
+        }
+        function drawShape(b) {
+            var age = Math.min(1, (performance.now() - b.born) / 550);
+            var scale = Math.max(0.04, 1 - Math.pow(1 - age, 3));
+            ctx.save();
+            ctx.translate(b.x, b.y);
+            ctx.rotate(b.angle);
+            ctx.scale(scale, scale);
+            var r = b.r;
+            ctx.fillStyle = b.color;
+            ctx.beginPath();
+            if (b.kind === 'circle') {
+                ctx.arc(0, 0, r, 0, Math.PI * 2);
+            } else if (b.kind === 'pentagon') {
+                roundedPoly(5, r * 1.02, r * 0.34);
+            } else if (b.kind === 'triangle') {
+                roundedPoly(3, r * 1.12, r * 0.42);
+            } else if (b.kind === 'teardrop') {
+                ctx.moveTo(0, -r * 1.12);
+                ctx.bezierCurveTo(r * 0.82, -r * 0.08, r * 0.86, r * 0.5, 0, r * 0.92);
+                ctx.bezierCurveTo(-r * 0.86, r * 0.5, -r * 0.82, -r * 0.08, 0, -r * 1.12);
+            } else if (b.kind === 'cloud') {
+                ctx.arc(-r * 0.52, r * 0.3, r * 0.52, 0, Math.PI * 2);
+                ctx.arc(-r * 0.08, -r * 0.22, r * 0.64, 0, Math.PI * 2);
+                ctx.arc(r * 0.52, r * 0.3, r * 0.5, 0, Math.PI * 2);
+                ctx.rect(-r * 0.95, r * 0.05, r * 1.9, r * 0.68);
+            } else { /* flower */
+                for (var k = 0; k < 8; k++) {
+                    var a = k * Math.PI / 4;
+                    ctx.moveTo(Math.cos(a) * r * 0.72 + r * 0.36, Math.sin(a) * r * 0.72);
+                    ctx.arc(Math.cos(a) * r * 0.72, Math.sin(a) * r * 0.72, r * 0.36, 0, Math.PI * 2);
+                }
+                ctx.moveTo(r * 0.8, 0);
+                ctx.arc(0, 0, r * 0.8, 0, Math.PI * 2);
+            }
+            ctx.fill();
+            /* 眼睛：白色胶囊对，平滑朝鼠标偏移；约四成跟随，其余闲置；随机眨眼 */
+            var targetX = b.idleX * r, targetY = b.idleY * r;
+            if (b.follow && mouse.x > -9000) {
+                var ddx = mouse.x - b.x, ddy = mouse.y - b.y;
+                var d = Math.sqrt(ddx * ddx + ddy * ddy) || 1;
+                var m = Math.min(1, d / 320) * r * 0.2;
+                var cos = Math.cos(-b.angle), sin = Math.sin(-b.angle);
+                var lx = ddx / d * m, ly = ddy / d * m;
+                targetX = lx * cos - ly * sin;
+                targetY = lx * sin + ly * cos;
+            }
+            b.eyeX += (targetX - b.eyeX) * 0.08;
+            b.eyeY += (targetY - b.eyeY) * 0.08;
+            var nowMs = performance.now();
+            var blinking = nowMs > b.blinkAt && nowMs < b.blinkAt + 160;
+            if (nowMs >= b.blinkAt + 160) b.blinkAt = nowMs + 1600 + Math.random() * 4200;
+            var eyeH = blinking ? r * 0.07 : r * 0.42;
+            ctx.fillStyle = '#fff';
+            [-r * 0.24, r * 0.24].forEach(function (ox) {
+                ctx.beginPath();
+                ctx.roundRect(ox + b.eyeX - r * 0.085, -eyeH / 2 + b.eyeY, r * 0.17, eyeH, r * 0.085);
+                ctx.fill();
+            });
+            ctx.restore();
+        }
+        function frame(now) {
+            if (!running) return;
+            var dt = Math.min(0.033, (now - last) / 1000);
+            last = now;
+            spawnTimer -= dt;
+            if (!exiting && bodies.length < targetCount() && spawnTimer <= 0) {
+                spawn();
+                spawnTimer = 0.09;
+            }
+            step(dt);
+            if (exiting) bodies = bodies.filter(function (b) { return b.y - b.r < H + 60; });
+            ctx.clearRect(0, 0, W, H);
+            bodies.forEach(drawShape);
+            requestAnimationFrame(frame);
+        }
+        function pos(e) {
+            var rect = canvas.getBoundingClientRect();
+            return { x: e.clientX - rect.left, y: e.clientY - rect.top };
+        }
+        cover.addEventListener('pointermove', function (e) {
+            var p = pos(e); mouse.x = p.x; mouse.y = p.y;
+            if (drag) {
+                drag.b.vx = (p.x - drag.b.x) * 14;
+                drag.b.vy = (p.y - drag.b.y) * 14;
+                drag.b.x = p.x - drag.dx; drag.b.y = p.y - drag.dy;
+                drag.moved = true;
+            }
+        });
+        cover.addEventListener('pointerdown', function (e) {
+            if (e.target.closest('button')) return;
+            var p = pos(e);
+            for (var i = bodies.length - 1; i >= 0; i--) {
+                var b = bodies[i];
+                var dx = p.x - b.x, dy = p.y - b.y;
+                if (dx * dx + dy * dy < b.r * b.r) {
+                    drag = { b: b, dx: dx, dy: dy, moved: false };
+                    b.vx = 0; b.vy = 0;
+                    return;
+                }
+            }
+            spawn(p.x, p.y);
+        });
+        window.addEventListener('pointerup', function () { drag = null; });
+        window.addEventListener('resize', resize);
+        window.__shapesExit = function () {
+            exiting = true; drag = null;
+            canvas.classList.add('exit-layer');
+            document.body.appendChild(canvas);
+            bodies.forEach(function (b) {
+                b.sleep = false; b.sleepTimer = 0;
+                b.vy = -(520 + Math.random() * 380 + Math.max(0, H - b.y) * 0.12);
+                b.vx += (Math.random() - 0.5) * 90;
+                b.va += (Math.random() - 0.5) * 3;
+            });
+            setTimeout(function () { running = false; }, 1750);
+        };
+        resize();
+        requestAnimationFrame(frame);
+    })();
+    </script>
 </body>
-</html>
