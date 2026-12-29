@@ -1,296 +1,269 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>艺术海报设计 Art Poster Design - Jiayun Song</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>平面设计风格汇总展示 Graphic Design Style Collection - Jiayun Song</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+        background: #ffffff; color: #111; overflow: hidden;
+        font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+    /* 黑底中央的白色界面板（复刻参考视频的排版形式） */
+    .panel {
+        position: absolute; left: 0; right: 0; top: 0; bottom: 0;
+        background: #ffffff; overflow: hidden;
+        display: flex; flex-direction: column;
+    }
+    .panel-head {
+        display: flex; justify-content: flex-start; align-items: flex-start;
+        padding: 1.6rem 2rem 0; gap: 2rem; position: relative; z-index: 2;
+    }
+    /* 左上角 logo 先空出来 */
+    .logo-slot {
+        width: 92px; height: 92px; flex: none;
+        border: 1px dashed #ccc; color: #bbb;
+        display: flex; align-items: center; justify-content: center;
+        font-family: monospace; font-size: .65rem; letter-spacing: .1em; text-transform: uppercase;
+    }
+    /* 右上信息区 */
+    .head-info { text-align: right; max-width: 460px; }
+    .head-info h1 { font-size: .95rem; font-weight: 600; line-height: 1.4; }
+    .head-tags { font-family: monospace; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: #888; margin-top: .55rem; }
+    .head-intro { font-size: .78rem; line-height: 1.65; color: #444; margin-top: .7rem; }
+    .back-btn {
+        display: inline-flex; align-items: center; gap: .4rem; margin-top: 1rem;
+        background: #fff; border: 1px solid #e2e2e2; border-radius: 10px;
+        color: #111; text-decoration: none; font-size: .82rem; padding: .45rem .9rem;
+        transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    .back-btn:hover { background: #111; color: #fff; border-color: #111; }
+    /* 横向滚动画廊 */
+    .gallery {
+        flex: 1; overflow-x: auto; overflow-y: hidden; cursor: grab;
+        scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery.dragging { cursor: grabbing; }
+    .track {
+        display: flex; align-items: flex-end; gap: 3.2rem;
+        height: 100%; width: max-content; padding: 1rem 6vw 1.6rem;
+    }
+    .track figure { flex: none; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+    .track img {
+        display: block; width: auto; user-select: none; -webkit-user-drag: none;
+        box-shadow: 0 14px 40px rgba(0,0,0,.16); cursor: zoom-in; background: #ffffff;
+    }
+    .track figcaption {
+        font-family: monospace; font-size: .68rem; color: #999; letter-spacing: .06em; margin-top: .55rem;
+    }
+    .hint {
+        position: absolute; right: 2rem; bottom: 1.1rem; z-index: 2;
+        font-family: monospace; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: #aaa;
+    }
+    /* 点击放大：居中大图 + 背景模糊 */
+    #poster-modal {
+        position: fixed; inset: 0; z-index: 6000; display: flex; align-items: center; justify-content: center;
+        background: rgba(10,10,10,.45); backdrop-filter: blur(18px) saturate(1.05);
+        -webkit-backdrop-filter: blur(18px) saturate(1.05); cursor: zoom-out;
+    }
+    #poster-modal[hidden] { display: none; }
+    #poster-modal img { max-height: 92vh; max-width: 92vw; box-shadow: 0 24px 70px rgba(0,0,0,.4); }
+    #poster-back {
+        position: fixed; top: 1.4rem; left: 1.6rem; z-index: 1;
+        width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e2e2e2;
+        background: #fff; color: #111; font-size: 1.25rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+        transition: background .25s ease, color .25s ease, border-color .25s ease;
+    }
+    #poster-back:hover { background: #111; color: #fff; border-color: #111; }
+
+        .back-circle { width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e2e2e2; background: #fff; color: #111; font-size: 1.25rem; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0; flex: none; margin: -.2rem 0 0 -.4rem; transition: background .25s ease, color .25s ease, border-color .25s ease; }
+        .back-circle:hover { background: #111; color: #fff; border-color: #111; }
+        .head-cols { display: grid; grid-template-columns: 1fr auto; gap: 4.5rem; flex: 1; margin-left: 0; }
+        .panel-head { position: relative; }
+        .head-tags-col { position: absolute; left: 50%; transform: translateX(-50%); top: 1.6rem; }
+        .head-info { justify-self: end; width: min(320px, 30vw); }
+        .head-tags-col { font-size: .95rem; line-height: 1.9; color: #888; }
+        .head-tags-col .ht-main { color: #111; font-weight: 500; }
+        .head-info { text-align: left; max-width: none; }
+        .head-info h1 { font-size: 1.05rem; font-weight: 600; }
+        .head-intro { margin-top: .45rem; font-size: .88rem; color: #888; }
+        .track { gap: .9rem; }
+    
+        /* 两列字号间距统一、顶部对齐：标题=个人项目，灰字同大小同行距 */
+        .head-cols { align-items: start; }
+        .head-tags-col { font-size: .78rem; line-height: 1.65; }
+        .head-tags-col .ht-main, .head-info h1 { font-size: .92rem; font-weight: 600; line-height: 1.65; }
+        .head-intro { font-size: .78rem; line-height: 1.65; margin-top: 0; color: #888; }
+    @media (max-width: 768px) {
+            .head-cols { gap: 1.4rem; grid-template-columns: auto 1fr; }
+            .head-intro { display: block; }
+        }
+    @media (max-width: 768px) {
+        
+        .panel-head { padding: 1.1rem 1.2rem 0; }
+        .logo-slot { width: 60px; height: 60px; }
+        .head-intro { display: none; }
+        .track { gap: 1.6rem; padding: 0 8vw 1.6rem; }
+    }
+</style>
+
     <style>
-        /* Base Reset & Typography */
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { font-size: 15px; }
-        body {
-            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            background-color: #f4f4f4; color: #111; line-height: 1.2; overflow-x: hidden;
-        }
-        .container { display: flex; min-height: 100vh; }
-
-        /* Sidebar Navigation */
-        .sidebar {
-            width: 60px; position: fixed; top: 0; left: 0; height: 100vh;
-            border-right: 1px solid #111; display: flex; flex-direction: column; 
-            align-items: center; padding: 1.5rem 0; background: #f4f4f4; z-index: 100;
-        }
-        .nav-pill {
-            writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
-            border: 1px solid #111; border-radius: 50px; padding: 15px 6px; margin-bottom: 10px;
-            font-size: 0.8rem; text-transform: uppercase; text-decoration: none;
-            color: #111; font-weight: bold; background: #fff; transition: all 0.3s ease;
-            display: flex; align-items: center; justify-content: center;
-        }
-        .nav-pill:hover { background: #111; color: #fff; }
-
-        /* Main Content Area */
-        .main-content { margin-left: 60px; padding: 2rem 2.5rem; width: calc(100% - 60px); }
-
-        /* Back Link & Action Buttons */
-        .link-group { margin-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 10px; }
-        .action-btn {
-            display: inline-block; text-decoration: none; color: #111; font-weight: bold;
-            font-family: monospace; text-transform: uppercase; border: 1px solid #111;
-            padding: 8px 15px; border-radius: 20px; transition: all 0.3s ease;
-            font-size: 0.9rem;
-        }
-        .action-btn:hover { background: #111; color: #fff; }
-        
-        /* 特殊奖项标签样式 */
-        .award-btn {
-            border-color: #b8860b; 
-            color: #b8860b; 
-            pointer-events: none; /* 仅作为标签展示，不可点击 */
-        }
-
-        /* Header Section */
-        .detail-header { margin-bottom: 2rem; }
-        .detail-title { font-size: clamp(3rem, 5vw, 5rem); font-weight: 400; line-height: 1.05; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
-        
-        /* 标签与按钮同行排版 */
-        .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
-        .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
-        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #111; padding-bottom: 2px; }
-        .header-tags-actions .link-group { margin-bottom: 0; }
-
-        /* Meta Data Grid */
-        .meta-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 2px solid #111; border-bottom: 2px solid #111; margin-bottom: 3rem; }
-        .meta-item { padding: 1rem 1rem 1rem 0; border-right: 1px solid #111; display: flex; flex-direction: column; gap: 5px; }
-        .meta-item:last-child { border-right: none; padding-right: 0; }
-        .meta-label { font-family: monospace; font-size: 0.75rem; text-transform: uppercase; color: #555; }
-        .meta-value { font-size: 1rem; font-weight: bold; }
-
-        /* Editorial Text Section */
-        .detail-text-section { margin-bottom: 2rem; }
-        .section-heading { font-size: 1.5rem; font-weight: 400; text-transform: uppercase; margin-bottom: 1rem; }
-        .editorial-text { font-size: 1.1rem; color: #333; line-height: 1.5; }
-        .editorial-text p { margin-bottom: 1.5rem; }
-
-        /* ==================================================== */
-        /* PDF 专属展示容器 */
-        /* ==================================================== */
-        .pdf-wrapper {
-            width: 100%;
-            margin-bottom: 4rem;
-        }
-        .pdf-wrapper img {
-            width: 100%;
-            height: auto;
-            display: block;
-        }
-        .pdf-wrapper iframe {
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-
-        /* 中英文切换滑块和中文排版专用的 CSS */
-        .lang-toggle-container {
-            margin-bottom: 30px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 8px;
-        }
-        .switch {
-            position: relative;
-            display: inline-block;
-            width: 30px;
-            height: 54px;
-        }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider {
-            position: absolute;
-            cursor: pointer;
-            top: 0; left: 0; right: 0; bottom: 0;
-            background-color: #eee;
-            border: 1px solid #111;
-            transition: .4s;
-            border-radius: 34px;
-        }
-        .slider:before {
-            position: absolute;
-            content: "";
-            height: 22px; width: 22px;
-            left: 3px; top: 4px;
-            background-color: #111;
-            transition: .4s;
-            border-radius: 50%;
-        }
-        input:checked + .slider:before { transform: translateY(22px); }
-        .lang-label { font-family: monospace; font-size: 0.7rem; font-weight: bold; }
-
-        /* 中文模式下，导航按钮从上到下正向排列 */
-        body.lang-zh .nav-pill {
-            writing-mode: vertical-rl;
-            text-orientation: upright;
-            transform: none; 
-            letter-spacing: 0.15em; 
-            padding: 15px 6px;
-        }
-
-        .poster-gallery { position: relative; margin: 1rem 0 0.5rem; }
-        .poster-stage { display: flex; justify-content: center; align-items: center; min-height: 40vh; }
-        .poster-stage img { max-width: 100%; max-height: 80vh; display: block; border-radius: 6px; box-shadow: 0 4px 24px rgba(0,0,0,.08); }
-        .poster-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 48px; height: 48px; border-radius: 50%; border: 1px solid #111; background: rgba(255,255,255,.9); color: #111; font-size: 1.5rem; line-height: 1; cursor: pointer; transition: all .2s ease; z-index: 5; }
-        .poster-nav:hover { background: #111; color: #fff; }
-        .poster-nav.prev { left: 0; }
-        .poster-nav.next { right: 0; }
-        .poster-count { text-align: center; font-family: monospace; font-size: 0.9rem; color: #555; margin-bottom: 3rem; letter-spacing: .05em; }
-        @media (max-width: 768px) {
-            .poster-nav { width: 38px; height: 38px; font-size: 1.2rem; }
-            .poster-stage img { max-height: 70vh; }
-            .container { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #111; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
-            .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
-            .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
-            .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
-            .meta-item { border-bottom: 1px solid #111; padding: 1rem 0; }
-            .meta-item:nth-child(even) { border-right: none; padding-left: 1rem; }
-            
-            /* 手机端 PDF 高度自适应缩减 */
-            .pdf-wrapper { height: 65vh; }
-
-            /* 手机端中英滑块横向 */
-            .lang-toggle-container { flex-direction: row; margin-bottom: 0; gap: 5px; }
-            .switch { width: 44px; height: 26px; }
-            input:checked + .slider:before { transform: translate(18px, 0); }
-            .slider:before { top: 2px; left: 2px; height: 20px; width: 20px; }
-            body.lang-zh .nav-pill { writing-mode: horizontal-tb; letter-spacing: 0; }
-        }
+    /* 正文整体小一号，段落之间不分块 */
+    .main-content p, .main-content li { font-size: .85rem; line-height: 1.7; }
+    .main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading { font-size: .95rem; margin-bottom: .6rem; }
+    .main-content section { margin-bottom: 1.8rem; padding-bottom: 0; border-bottom: none; gap: 1.5rem; }
+    .main-content img, .main-content video { margin-bottom: .8rem; }
     </style>
 </head>
 <body class="lang-zh">
+<input type="checkbox" id="lang-checkbox" style="display:none">
 
-    <div class="container">
-        <nav class="sidebar">
-            <div class="lang-toggle-container">
-                <span class="lang-label">EN</span>
-                <label class="switch">
-                    <input type="checkbox" id="lang-checkbox">
-                    <span class="slider"></span>
-                </label>
-                <span class="lang-label">中</span>
+<div class="panel">
+    <div class="panel-head">
+        <a class="back-circle" href="index.html#works" aria-label="返回作品列表">&#8592;</a>
+        <div class="head-cols">
+            <div class="head-tags-col">
+                <div class="ht-main" data-en="Solo Project" data-zh="个人项目">个人项目</div>
+                <div data-en="Graphic" data-zh="平面">平面</div>
+                <div data-en="Poster Design" data-zh="海报设计">海报设计</div>
             </div>
-
-            <a href="index.html" class="nav-pill" data-en="JIAYUN SONG" data-zh="宋佳韵">JIAYUN SONG</a>
-            <a href="index.html#works" class="nav-pill" data-en="WORKS" data-zh="作品列表">WORKS</a>
-            <a href="index.html#info" class="nav-pill" data-en="INFO" data-zh="个人简介">INFO</a>
-        </nav>
-
-        <main class="main-content">
-            
-            <div class="link-group" style="margin-bottom: 2rem;">
-                <a href="index.html" class="action-btn" data-en="<- BACK TO WORKS" data-zh="<- 返回作品列表"><- BACK TO WORKS</a>
+            <div class="head-info">
+                <h1 data-en="Graphic Design Style Collection" data-zh="平面设计风格汇总展示">平面设计风格汇总展示</h1>
+                <p class="head-intro" data-en="A collection of art and graphic posters — experiments in visual style, typography and composition. Scroll sideways to browse, click any poster to enlarge." data-zh="一组艺术与平面海报作品，围绕视觉风格、字体与构图的系列尝试。横向滚动浏览，点击任意一张放大。">一组艺术与平面海报作品，围绕视觉风格、字体与构图的系列尝试。横向滚动浏览，点击任意一张放大。</p>
             </div>
-
-            <header class="detail-header">
-                <h1 class="detail-title" data-en="Art Poster Design" data-zh="艺术海报设计">Art Poster Design</h1>
-
-                <div class="header-tags-actions">
-                    <div class="detail-team-tag">
-                        <span class="highlight" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                        <span data-en="/ POSTER &amp; GRAPHIC DESIGN" data-zh="/ 平面 · 海报设计">/ POSTER &amp; GRAPHIC DESIGN</span>
-                    </div>
-                </div>
-            </header>
-
-            <section class="poster-gallery">
-                <button type="button" class="poster-nav prev" id="posterPrev" aria-label="Previous">&lt;</button>
-                <div class="poster-stage">
-                    <img id="posterImg" src="assets/style1.jpg" alt="艺术海报设计">
-                </div>
-                <button type="button" class="poster-nav next" id="posterNext" aria-label="Next">&gt;</button>
-            </section>
-            <div class="poster-count"><span id="posterIdx">1</span> / <span id="posterTotal">12</span></div>
-
-        </main>
+        </div>
     </div>
 
-    <script>
-    /* 海报画廊：左右切换，一页一张 */
-    (function () {
-        var names = ["style1","style11","fish","style2","style3","style4","style5","style6","style7","style8","style9","style10"];
-        var srcs = names.map(function (n) { return "assets/" + n + ".jpg"; });
-        srcs.forEach(function (s) { var im = new Image(); im.src = s; }); // 预加载
-        var i = 0;
-        var img = document.getElementById("posterImg");
-        var idx = document.getElementById("posterIdx");
-        document.getElementById("posterTotal").textContent = srcs.length;
-        function show(n) { i = (n + srcs.length) % srcs.length; img.src = srcs[i]; idx.textContent = i + 1; }
-        document.getElementById("posterPrev").addEventListener("click", function () { show(i - 1); });
-        document.getElementById("posterNext").addEventListener("click", function () { show(i + 1); });
-        document.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") show(i - 1); if (e.key === "ArrowRight") show(i + 1); });
-        show(0);
-    })();
-    </script>
+    <div class="gallery" id="gallery">
+        <div class="track" id="track"></div>
+    </div>
+</div>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const langCheckbox = document.getElementById('lang-checkbox');
-            const body = document.body;
-            
-            function switchLang(lang) {
-                // 1. 切换 Checkbox 状态
-                langCheckbox.checked = (lang === 'zh');
+<div id="poster-modal" hidden>
+    <button id="poster-back" type="button" aria-label="返回">&#8592;</button>
+    <img id="poster-modal-img" src="" alt="">
+</div>
 
-                // 2. 切换 Body Class
-                if (lang === 'zh') {
-                    body.classList.remove('lang-en');
-                    body.classList.add('lang-zh');
-                } else {
-                    body.classList.remove('lang-zh');
-                    body.classList.add('lang-en');
-                }
-
-                // 3. 替换内容
-                document.querySelectorAll('[data-en]').forEach(el => {
-                    const newText = el.getAttribute(`data-${lang}`);
-                    if (newText) {
-                        el.innerHTML = newText;
-                    }
-                });
-
-                localStorage.setItem('portfolio-lang', lang);
-            }
-
-            langCheckbox.addEventListener('change', () => {
-                const lang = langCheckbox.checked ? 'zh' : 'en';
-                switchLang(lang);
-            });
-
-            // 初始化
-            const savedLang = localStorage.getItem('portfolio-lang') || 'zh';
-            switchLang(savedLang);
+<script>
+(function () {
+    var names = ["style1","style11","fish","style2","style3","style4","style5","style6","style7","style8","style9","style10"];
+    // 每张图高度错落（vh），底部对齐，像参考视频里的横向画廊
+    var heights = [66, 47, 75, 53, 69, 44, 72, 56, 50, 75, 60, 68];
+    var track = document.getElementById('track');
+    names.forEach(function (n, i) {
+        var fig = document.createElement('figure');
+        var img = document.createElement('img');
+        img.src = 'assets/' + n + '.jpg';
+        img.alt = '平面设计风格汇总展示 ' + (i + 1);
+        fig.style.height = heights[i % heights.length] + '%'; img.style.height = '100%'; img.style.maxWidth = 'none';
+        img.loading = i < 3 ? 'eager' : 'lazy';
+        fig.appendChild(img);
+        track.appendChild(fig);
+        img.addEventListener('click', function () {
+            if (moved > 6) return; // 拖动后不触发放大
+            document.getElementById('poster-modal-img').src = img.src;
+            document.getElementById('poster-modal').hidden = false;
         });
-    </script>
+    });
 
-    <script>
-    /* 视频懒加载：划到视口才加载+播放，划走暂停，省流量 */
-    (function () {
-        var vids = document.querySelectorAll('video');
-        if (!vids.length || !('IntersectionObserver' in window)) return;
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                var v = e.target;
-                if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-                else { v.pause(); }
-            });
-        }, { rootMargin: '250px 0px', threshold: 0.01 });
-        vids.forEach(function (v) { io.observe(v); });
-    })();
+    var gallery = document.getElementById('gallery');
+    var moved = 0, dragging = false, startX = 0, startScroll = 0, hovering = false;
+
+    // 滚轮纵向转横向
+    gallery.addEventListener('wheel', function (e) {
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            gallery.scrollLeft += e.deltaY;
+            e.preventDefault();
+        }
+    }, { passive: false });
+
+    // 拖动滚动
+    gallery.addEventListener('pointerdown', function (e) {
+        dragging = true; moved = 0; startX = e.clientX; startScroll = gallery.scrollLeft;
+        gallery.classList.add('dragging');
+    });
+    window.addEventListener('pointermove', function (e) {
+        if (!dragging) return;
+        var dx = e.clientX - startX;
+        moved = Math.max(moved, Math.abs(dx));
+        gallery.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', function () {
+        dragging = false;
+        gallery.classList.remove('dragging');
+        setTimeout(function () { moved = 0; }, 50);
+    });
+    gallery.addEventListener('mouseenter', function () { hovering = true; });
+    gallery.addEventListener('mouseleave', function () { hovering = false; });
+
+    // 首尾相接：复制一份内容，滚动到一半时无缝回绕
+    track.innerHTML += track.innerHTML;
+    track.querySelectorAll('img').forEach(function (im) {
+        im.addEventListener('click', function () {
+            if (moved > 6) return;
+            document.getElementById('poster-modal-img').src = im.src;
+            document.getElementById('poster-modal').hidden = false;
+        });
+    });
+    function halfWidth() { return track.scrollWidth / 2; }
+    gallery.addEventListener('scroll', function () {
+        var h = halfWidth();
+        if (gallery.scrollLeft >= h) gallery.scrollLeft -= h;
+        else if (gallery.scrollLeft < 0) gallery.scrollLeft += h;
+    });
+
+    // 自动向右滑；鼠标在下半区越靠右越快，靠左则反向往回
+    var mouseRatio = null;
+    gallery.addEventListener('pointermove', function (e) {
+        var r = gallery.getBoundingClientRect();
+        mouseRatio = (e.clientX - r.left) / r.width;
+    });
+    gallery.addEventListener('pointerleave', function () { mouseRatio = null; });
+    var last = performance.now();
+    function drift(now) {
+        var dt = Math.min(now - last, 50); last = now;
+        if (!dragging && document.getElementById('poster-modal').hidden) {
+            var speed = 0.035; // 基础自动右滑
+            if (mouseRatio !== null) speed += (mouseRatio - 0.5) * 0.55;
+            gallery.scrollLeft += dt * speed;
+            var h = halfWidth();
+            if (gallery.scrollLeft >= h) gallery.scrollLeft -= h;
+            else if (gallery.scrollLeft < 0) gallery.scrollLeft += h;
+        }
+        requestAnimationFrame(drift);
+    }
+    requestAnimationFrame(drift);
+
+    var modal = document.getElementById('poster-modal');
+    modal.addEventListener('click', function () { modal.hidden = true; });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
+})();
 </script>
 
-
-    <!-- ICP 备案号（工信部要求，勿删） -->
-    <footer style="text-align:center;padding:1.9rem 1rem;background:#f4f4f4;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
-    </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    var langCheckbox = document.getElementById('lang-checkbox');
+    function switchLang(lang) {
+        langCheckbox.checked = (lang === 'zh');
+        document.body.classList.toggle('lang-zh', lang === 'zh');
+        document.body.classList.toggle('lang-en', lang !== 'zh');
+        document.querySelectorAll('[data-en]').forEach(function (el) {
+            var t = el.getAttribute('data-' + lang);
+            if (t) el.innerHTML = t;
+        });
+        try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
+    }
+    langCheckbox.addEventListener('change', function () {
+        switchLang(langCheckbox.checked ? 'zh' : 'en');
+    });
+    var savedLang = 'zh';
+    try { savedLang = localStorage.getItem('portfolio-lang') || 'zh'; } catch (e) {}
+    switchLang(savedLang);
+});
+</script>
 </body>
 </html>

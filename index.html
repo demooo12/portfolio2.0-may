@@ -14,7 +14,7 @@
         html { font-size: 15px; }
         body {
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-            background-color: #f4f4f4;
+            background-color: #ffffff;
             color: #111;
             line-height: 1.2; 
             overflow-x: hidden;
@@ -31,7 +31,7 @@
         .sidebar {
             width: 60px; position: fixed; top: 0; left: 0; height: 100vh;
             border-right: 1px solid #111; display: flex; flex-direction: column;
-            align-items: center; padding: 1.5rem 0; background: #f4f4f4; z-index: 100;
+            align-items: center; padding: 1.5rem 0; background: #ffffff; z-index: 100;
         }
 
         /* 胶囊按钮设计 */
@@ -91,7 +91,7 @@
         .style-strip-arrow {
             position: absolute; top: 50%; transform: translateY(-50%);
             width: 44px; height: 44px; border-radius: 50%; border: 1px solid #111;
-            background: rgba(244, 244, 244, 0.9); color: #111;
+            background: rgba(255, 255, 255, 0.9); color: #111;
             display: flex; align-items: center; justify-content: center;
             font-size: 1.3rem; line-height: 1; cursor: pointer;
             opacity: 0.85; transition: opacity 0.25s ease, background 0.25s ease, color 0.25s ease;
@@ -149,7 +149,7 @@
         /* ===== 弹出层：背景虚化 + 卡片漂浮 ===== */
         .vibe-modal { position: fixed; inset: 0; z-index: 5000; display: none; }
         .vibe-modal.open { display: block; }
-        .vibe-modal-backdrop { position: absolute; inset: 0; background: rgba(244,244,244,.6); backdrop-filter: blur(20px) saturate(1.05); -webkit-backdrop-filter: blur(20px) saturate(1.05); animation: vmFade .35s ease; }
+        .vibe-modal-backdrop { position: absolute; inset: 0; background: rgba(255,255,255,.6); backdrop-filter: blur(20px) saturate(1.05); -webkit-backdrop-filter: blur(20px) saturate(1.05); animation: vmFade .35s ease; }
         @keyframes vmFade { from { opacity: 0; } to { opacity: 1; } }
         .vibe-modal-scroll { position: relative; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 4.5rem 5vw 4rem; }
         .vibe-modal-head { max-width: 1080px; margin: 0 auto 2.4rem; display: flex; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
@@ -302,7 +302,7 @@
             display: none; /* 默认隐藏 */
             position: fixed; z-index: 9999;
             left: 0; top: 0; width: 100vw; height: 100vh;
-            background-color: rgba(244, 244, 244, 0.75); /* 半透明背景 */
+            background-color: rgba(255, 255, 255, 0.75); /* 半透明背景 */
             backdrop-filter: blur(8px); /* 高斯模糊 */
             -webkit-backdrop-filter: blur(8px); /* 兼容 Safari */
             align-items: center; justify-content: center;
@@ -447,7 +447,7 @@
             width: 340px; max-width: calc(100vw - 32px);
             height: 460px; max-height: calc(100vh - 44px);
             display: none; flex-direction: column;
-            background: #f4f4f4; border: 1px solid #111;
+            background: #ffffff; border: 1px solid #111;
             box-shadow: 0 10px 40px rgba(0,0,0,0.2);
             opacity: 0; transform: translateY(10px); transition: opacity 0.25s ease, transform 0.25s ease;
         }
@@ -491,7 +491,7 @@
         <canvas id="cover-shapes" aria-hidden="true"></canvas>
         <div class="cover-stage">
             <h1 class="cover-hello"><span id="scramble-hello">Hi! 你好</span></h1>
-            <p class="cover-intro"><span id="scramble-intro" data-en="I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。">I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life.</span></p>
+            <p class="cover-intro"><span id="scramble-intro" data-en="I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。">我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。</span></p>
             <div class="cover-actions">
                 <div class="cover-lang" role="group" aria-label="Language">
                     <button type="button" id="cover-lang-zh">中</button>
@@ -506,443 +506,51 @@
 
 
     <div class="container">
-        <nav class="sidebar">
-            <div class="lang-toggle-container">
-                <span class="lang-label">EN</span>
-                <label class="switch">
-                    <input type="checkbox" id="lang-checkbox">
-                    <span class="slider"></span>
-                </label>
-                <span class="lang-label">中</span>
-            </div>
-
-            <a href="#" class="nav-pill" data-en="JIAYUN SONG" data-zh="宋佳韵">JIAYUN SONG</a>
-            <a href="#works" class="nav-pill" data-en="WORKS" data-zh="作品列表">WORKS</a>
-            <a href="#info" class="nav-pill" data-en="INFO" data-zh="个人简介">INFO</a>
-        </nav>
+        <input type="checkbox" id="lang-checkbox" style="display:none">
 
         <main class="main-content">
             
             
 
-            <div class="category-filters" id="works">
-                <div class="filter-tab active" data-target="interactive" style="text-transform:none;" data-en="Vibecoding" data-zh="Vibecoding">Vibecoding</div>
-                <div class="filter-tab" data-target="brand" data-en="Brand, Book & Graphic" data-zh="品牌、书籍、平面">Brand, Book & Graphic</div>
-                <div class="filter-tab" data-target="ai-video" data-en="AI Video / Drama" data-zh="AI视频/漫剧">AI Video / Drama</div>
-                <div class="filter-tab" data-target="illustration" data-en="Illustration & Merch" data-zh="插画+制品">Illustration & Merch</div>
-            </div>
-
-            <div class="category-content active" id="interactive">
-                <div class="vibe-cats">
-
-                    <a class="vibe-cat" href="project-laideji.html">
-                        <div class="vibe-cat-collage c1">
-                            <img src="assets/ai-product-cover.jpg" alt="" loading="lazy">
-                        </div>
-                        <div class="vibe-cat-body">
-                            <div>
-                                <span class="vibe-cat-name" data-en="AI Product" data-zh="AI 产品">AI Product</span>
-                                <span class="vibe-cat-sub" data-en="1 product" data-zh="1 个产品">1 product</span>
-                            </div>
-                            <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="查看 -&gt;">Open -&gt;</span>
-                        </div>
-                    </a>
-
-                    <button type="button" class="vibe-cat" data-cat="tools">
-                        <div class="vibe-cat-collage c2">
-                            <img src="assets/liquid-cover.jpg" alt="" loading="lazy">
-                            <img src="assets/mixweight-cover.jpg" alt="" loading="lazy">
-                        </div>
-                        <div class="vibe-cat-body">
-                            <div>
-                                <span class="vibe-cat-name" data-en="Design Generator Tools" data-zh="设计生成器工具">Design Generator Tools</span>
-                                <span class="vibe-cat-sub" data-en="2 tools" data-zh="2 个工具">2 tools</span>
-                            </div>
-                            <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="点击展开 -&gt;">Open -&gt;</span>
-                        </div>
-                    </button>
-
-                    <button type="button" class="vibe-cat" data-cat="inter">
-                        <div class="vibe-cat-collage c3">
-                            <img src="assets/cover02.png" alt="" loading="lazy">
-                            <img src="assets/cover01.png" alt="" loading="lazy">
-                            <img src="assets/cover05.png" alt="" loading="lazy">
-                        </div>
-                        <div class="vibe-cat-body">
-                            <div>
-                                <span class="vibe-cat-name" data-en="Interactive" data-zh="交互">Interactive</span>
-                                <span class="vibe-cat-sub" data-en="8 projects" data-zh="8 个项目">8 projects</span>
-                            </div>
-                            <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="点击展开 -&gt;">Open -&gt;</span>
-                        </div>
-                    </button>
-
-                    <a class="vibe-cat" href="project-motion.html">
-                        <div class="vibe-cat-collage c1">
-                            <img src="assets/md-cover.jpg" alt="" loading="lazy">
-                        </div>
-                        <div class="vibe-cat-body">
-                            <div>
-                                <span class="vibe-cat-name" data-en="Motion Design" data-zh="动态设计">Motion Design</span>
-                                <span class="vibe-cat-sub" data-en="Cavalry · Claude Code assisted" data-zh="Cavalry 制作 · Claude Code 辅助">Cavalry · Claude Code assisted</span>
-                            </div>
-                            <span class="vibe-cat-enter" data-en="Open -&gt;" data-zh="查看 -&gt;">Open -&gt;</span>
-                        </div>
-                    </a>
-
-                </div>
-            </div>
-
-            <div class="category-content" id="brand">
-                <section class="project-list">
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                                <span>/</span>
-                                <span data-en="BRAND IDENTITY & EVENT VISUALS" data-zh="品牌视觉与快闪设计">BRAND IDENTITY & EVENT VISUALS</span>
-                                <span class="tag-award" data-en="AWARD" data-zh="获奖">AWARD</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-wks.html" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 & 快闪活动视觉">Wukuaishi Community Rebranding</a></h2>
-                            <p class="project-desc" data-en="Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon." data-zh="白金国际设计大赛优秀奖。<br><br>在城市“存量更新”的背景下，本项目旨在为成都五块石社区进行视觉系统改造与品牌重塑。通过利用现有公共空间，寻找“视觉噪音”与“市井烟火气”的平衡点。这是一场集合居民、游客、设计师发掘在地文化的“探险”，旨在打造一个日常、开放、可更新的社区新生态。">Platinum Originality International Graphic Design Competition - Excellence Award.<br><br>Detailed project description will be updated soon.</p>
-                            <a href="project-wks.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-wks.html" class="media-link"><img src="assets/wks.png" alt="Wukuaishi Community"></a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                                <span>/</span>
-                                <span data-en="BRAND" data-zh="品牌">BRAND</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-meituan.html" data-en="Autumn Outing Season · Super Brand Day | 3D Key Visual Design Playbook" data-zh="秋游季 · 超级品牌日 | 3D 主视觉设计执行手册">Autumn Outing Season · Super Brand Day | 3D Key Visual Design Playbook</a></h2>
-                            <p class="project-desc" data-en="As autumn deepens, seasonal outings become a ritual for city dwellers escaping the daily rush. As a local lifestyle platform, Meituan connects every part of eating, playing and exploring. This campaign builds an &quot;Autumn Outing Squad&quot; around the brand IP &quot;Meituan Kangaroo&quot;: a flag-waving leader kangaroo heads a troop of kangaroos, each with its own persona, wandering through golden ginkgo trees and stringing food, camping, tickets, lodging and photo spots into one seamless journey — so that Meituan travels along on every trip." data-zh="秋意渐浓，赏秋出游成为都市人逃离忙碌的仪式感。美团作为本地生活服务平台，连接吃喝玩乐的每一环。此次以品牌 IP「美团袋鼠」组建「秋游团」：领队袋鼠举旗带队，一队各具身份的袋鼠穿行金色银杏之间，将美食 · 露营 · 门票 · 住宿 · 拍照打卡一站式串联——让每一次出游，都有美团同行。">As autumn deepens, seasonal outings become a ritual for city dwellers escaping the daily rush. As a local lifestyle platform, Meituan connects every part of eating, playing and exploring. This campaign builds an "Autumn Outing Squad" around the brand IP "Meituan Kangaroo": a flag-waving leader kangaroo heads a troop of kangaroos, each with its own persona, wandering through golden ginkgo trees and stringing food, camping, tickets, lodging and photo spots into one seamless journey — so that Meituan travels along on every trip.</p>
-                            <a href="project-meituan.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-meituan.html" class="media-link">
-                                <img src="assets/meituan-autumn.png" alt="美团秋游季 3D 主视觉">
-                            </a>
-                        </div>
-                    </article>
-
-                                        <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="WEB DEVELOPMENT" data-zh="网页搭建">WEB DEVELOPMENT</span>
-                                <span>/</span>
-                                <span data-en="MA COMPUTATIONAL ARTS EXHIBITION" data-zh="计算艺术硕士毕业展">MA COMPUTATIONAL ARTS EXHIBITION</span>
-                            </div>
-                            <h2 class="project-title"><a href="https://sites.gold.ac.uk/ma-mfa-computationalarts/exhibition-2026/" target="_blank" rel="noopener" data-en="Goldsmiths Graduation Exhibition" data-zh="伦敦大学金史密斯学院毕业展">Goldsmiths Graduation Exhibition</a></h2>
-                            <p class="project-desc" data-en="Designed and built the official website for the 2026 MA/MFA Computational Arts Graduation Exhibition at Goldsmiths, University of London." data-zh="为伦敦大学金史密斯学院 2026 届计算艺术硕士毕业展设计并搭建的官方展览网站。">Designed and built the official website for the 2026 MA/MFA Computational Arts Graduation Exhibition at Goldsmiths, University of London.</p>
-                            <a href="https://sites.gold.ac.uk/ma-mfa-computationalarts/exhibition-2026/" target="_blank" rel="noopener" class="read-more" data-en="Visit Site -&gt;" data-zh="访问网站 -&gt;">Visit Site -&gt;</a>
-                        </div>
-                        <div class="project-media">
-                            <a href="https://sites.gold.ac.uk/ma-mfa-computationalarts/exhibition-2026/" target="_blank" rel="noopener" class="media-link">
-                                <img src="assets/exhibition-cover.png" alt="Goldsmiths Graduation Exhibition">
-                            </a>
-                        </div>
-                    </article>
-
-<article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="TEAM OF 2" data-zh="两人团队">TEAM OF 2</span>
-                                <span>/</span>
-                                <span data-en="UI/UX & AR & ONLINE INTERACTION" data-zh="UI/UX & AR与在线交互">UI/UX & AR & ONLINE INTERACTION</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-05.html" data-en="Market App" data-zh="玉林综合市场 App">Market App</a></h2>
-                            <p class="project-desc" data-en="A digital-first transformation of a traditional Chengdu food market. By integrating spatial computing, AR food identifiers, and a culturally responsive UI, it bridges the physical and dynamic online worlds for a younger demographic." data-zh="成都玉林传统市场的数字化转型项目。通过整合空间计算、AR 食材识别与文化响应式 UI，为年轻一代搭建了连接物理空间与动态在线世界的桥梁。">A digital-first transformation of a traditional Chengdu food market. By integrating spatial computing, AR food identifiers, and a culturally responsive UI, it bridges the physical and dynamic online worlds for a younger demographic.</p>
-                            <a href="project-05.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-05.html" class="media-link">
-                                <video src="assets/38.mp4" muted loop playsinline poster="assets/cover04.png" preload="none"></video>
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="TEAM OF 2" data-zh="两人团队">TEAM OF 2</span>
-                                <span>/</span>
-                                <span data-en="VI SYSTEM & MERCHANDISE" data-zh="视觉系统与活动周边">VI SYSTEM & MERCHANDISE</span>
-                                <span class="tag-award" data-en="AWARD" data-zh="获奖">AWARD</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-bwg.html" data-en="REBORN: Sichuan University Museum" data-zh="新生：川大博物馆视觉更新与活动周边">REBORN: Sichuan University Museum</a></h2>
-                            <p class="project-desc" data-en="Bolue Cup Design Competition - Silver Award.<br>Visual identification system and event merchandise design.<br><br>Detailed project description will be updated soon." data-zh="博略杯设计大赛银奖。<br>视觉更新与活动周边设计。<br><br>详细的项目描述将很快更新。">Bolue Cup Design Competition - Silver Award.<br>Visual identification system and event merchandise design.<br><br>Detailed project description will be updated soon.</p>
-                            <a href="project-bwg.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-bwg.html" class="media-link"><img src="assets/mus.png" alt="Sichuan University Museum"></a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                                <span>/</span>
-                                <span data-en="COMPREHENSIVE DESIGN" data-zh="综合设计">COMPREHENSIVE DESIGN</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-asuwish.html" data-en="AS U WISH" data-zh="AS U WISH 如愿以偿">AS U WISH</a></h2>
-                            <p class="project-desc" data-en="Taking the act of touching as a MacGuffin motif, this project integrates the traditional concept of the 'Five Blessings' and the interaction between humans and traces. It seeks to materialize the psychological comfort that auspicious imagery brings people under sympathetic thinking through tangible graphic design, editorial design, and an interactive installation." data-zh="本项目将触摸行为作为麦加芬母题，结合五福观、人与痕迹的相互关系，试图将交感思维下吉祥物像对人们产生的安慰用可见可感的平面设计、书籍设计、交互装置进行体现。">Taking the act of touching as a MacGuffin motif, this project integrates the traditional concept of the 'Five Blessings' and the interaction between humans and traces. It seeks to materialize the psychological comfort that auspicious imagery brings people under sympathetic thinking through tangible graphic design, editorial design, and an interactive installation.</p>
-                            <a href="project-asuwish.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-asuwish.html" class="media-link"><img src="assets/auw.png" alt="AS U WISH"></a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="个人项目">SOLO</span>
-                                <span>/</span>
-                                <span data-en="POSTER &amp; GRAPHIC DESIGN" data-zh="平面 · 海报设计">POSTER &amp; GRAPHIC DESIGN</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-posters.html" data-en="Art Poster Design" data-zh="艺术海报设计">Art Poster Design</a></h2>
-                            <p class="project-desc" data-en="A collection of art and graphic posters — experiments in visual style, typography and composition, viewable one by one." data-zh="一组艺术与平面海报作品，围绕视觉风格、字体与构图的系列尝试，可一张张翻看。">A collection of art and graphic posters — experiments in visual style, typography and composition, viewable one by one.</p>
-                            <a href="project-posters.html" class="read-more" data-en="View Gallery ->" data-zh="查看海报 ->">View Gallery -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-posters.html" class="media-link">
-                                <img src="assets/style1.jpg" alt="艺术海报设计 封面">
-                            </a>
-                        </div>
-                    </article>
-
-                </section>
-            </div>
-
-            <div class="category-content" id="ai-video">
-                <section class="project-list">
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="独立完成">SOLO</span>
-                                <span>/</span>
-                                <span data-en="AI VERTICAL SHORT DRAMA · 30S" data-zh="AI 生成竖屏短剧 · 30秒">AI VERTICAL SHORT DRAMA · 30S</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-standin.html" data-en="The Stand-In Contract" data-zh="替身契约 The Stand-In Contract">The Stand-In Contract</a></h2>
-                            <p class="project-desc" data-en="A 30-second AI-generated vertical romance short drama exploring the viability of generative video tools in short-drama storytelling — from platform-driven pacing to cross-shot character consistency." data-zh="《替身契约》是一部30秒的 AI 生成竖屏甜宠短剧，探索生成式视频工具在短剧叙事中的可行性。">A 30-second AI-generated vertical romance short drama exploring the viability of generative video tools in short-drama storytelling — from platform-driven pacing to cross-shot character consistency.</p>
-                            <a href="project-standin.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-standin.html" class="media-link">
-                                <img src="assets/standin-cover.jpg" alt="替身契约 封面">
-                            </a>
-                        </div>
-                    </article>
-
-                    <article class="project-item">
-                        <div class="project-info">
-                            <div class="project-tags">
-                                <span class="tag-team" data-en="SOLO" data-zh="独立完成">SOLO</span>
-                                <span>/</span>
-                                <span data-en="AI VERTICAL MYSTERY DRAMA · 45S" data-zh="AI 生成竖屏民国悬疑短剧 · 45秒">AI VERTICAL MYSTERY DRAMA · 45S</span>
-                            </div>
-                            <h2 class="project-title"><a href="project-tenpastten.html" data-en="Ten Past Ten" data-zh="十点十分 Ten Past Ten">Ten Past Ten</a></h2>
-                            <p class="project-desc" data-en="A 45-second AI-generated Republican-era mystery short drama — 1930s Shanghai, three men dead one after another, every pocket watch stopped at ten past ten. (Episode 1, to be continued.)" data-zh="一部45秒的 AI 生成民国悬疑短剧——1930年代上海，三名男子接连身亡，怀表都停在十点十分。（第一集，未完待续）">A 45-second AI-generated Republican-era mystery short drama — 1930s Shanghai, three men dead one after another, every pocket watch stopped at ten past ten. (Episode 1, to be continued.)</p>
-                            <a href="project-tenpastten.html" class="read-more" data-en="Full Project ->" data-zh="查看完整项目 ->">Full Project -></a>
-                        </div>
-                        <div class="project-media">
-                            <a href="project-tenpastten.html" class="media-link">
-                                <img src="assets/tenpastten-cover.jpg" alt="十点十分 封面">
-                            </a>
-                        </div>
-                    </article>
-
-                </section>
-            </div>
-
-            <div class="category-content" id="illustration">
-                <section class="project-list">
-
-                    <div class="portfolio-row">
-                        <div class="merch-strip" id="merchStrip">
-                            <div class="merch-strip-track" id="merchStripTrack">
-                                <div class="merch-item" data-images='["assets/merch-nc-poster.jpg","assets/merch-neuralcorruption-cover-full.jpg","assets/merch-neuralcorruption-detail-full.jpg","assets/merch-nc-xray.png","assets/merch-nc-photo.jpg","assets/merch-nc-photo2.jpg"]' data-float='["assets/nc-logo-1.png","assets/nc-logo-2.png","assets/nc-logo-1.png","assets/nc-logo-2.png"]'>
-                                    <div class="merch-stack">
-                                        <img class="stack-back" src="assets/merch-neuralcorruption-detail.jpg" alt="Neural Corruption #039 item breakdown and pricing">
-                                        <img class="stack-front" src="assets/merch-neuralcorruption-cover.jpg" alt="Neural Corruption #039 preview">
-                                        <img class="stack-logo" src="assets/nc-logo-1.png" alt="">
-                                    </div>
-                                    <div class="merch-title">Neural Corruption #039</div>
-                                </div>
-
-                                <div class="merch-item" data-images='["assets/merch-a1152-full.jpg"]'>
-                                    <div class="merch-single">
-                                        <img src="assets/merch-a1152.jpg" alt="A1152 Chinese New Year merch set preview">
-                                    </div>
-                                    <div class="merch-title" data-en="A1152 New Year Set" data-zh="A1152 新年套装">A1152 New Year Set</div>
-                                </div>
-                            </div>
-                            <button type="button" class="style-strip-arrow prev" aria-label="Previous">&lt;</button>
-                            <button type="button" class="style-strip-arrow next" aria-label="Next">&gt;</button>
-                        </div>
-
-                        <div class="row-divider"></div>
-
-                        <div class="illust-pile" id="illustPileTrigger">
-                            <div class="illust-pile-stack">
-                                <img class="pile-3" src="assets/illust/illust-03.jpg" alt="">
-                                <img class="pile-2" src="assets/illust/illust-02.jpg" alt="">
-                                <img class="pile-1" src="assets/illust/illust-01.jpg" alt="">
-                            </div>
-                            <div class="merch-title" data-en="Illustrations" data-zh="画作">Illustrations</div>
-                        </div>
+            <section class="works" id="works">
+                <div class="works-top">
+                  
+                  <div class="resume-info" id="resume-info" hidden>
+                    <div class="ri-name" data-en="Jiayun Song" data-zh="宋佳韵">宋佳韵</div>
+                    <div class="ri-name-narrow">宋佳韵<br>Jiayun.S</div>
+                    <div class="ri-portfolio-narrow">PORTFOLIO</div>
+                    <p class="ri-intro" data-en="Designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="设计师 + 插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用 AI 工具将创意灵感转化为现实。">设计师 + 插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用 AI 工具将创意灵感转化为现实。</p>
+                    <div class="ri-grid">
+                      <div><span class="ri-label" data-en="Education" data-zh="教育">教育</span><span data-en="MA Computational Arts, Goldsmiths, University of London<br>BA Visual Communication Design, Sichuan University" data-zh="伦敦大学金史密斯学院 计算艺术硕士<br>四川大学 视觉传达设计学士">伦敦大学金史密斯学院 计算艺术硕士<br>四川大学 视觉传达设计学士</span></div>
+                      <div><span class="ri-label" data-en="Focus" data-zh="方向">方向</span><span data-en="AI-native products · Interactive / game · Brand & graphic design · Motion" data-zh="AI 原生产品 · 交互 / 游戏 · 品牌与平面设计 · 动态设计">AI 原生产品 · 交互 / 游戏 · 品牌与平面设计 · 动态设计</span></div>
+                      <div><span class="ri-label" data-en="Email" data-zh="邮箱">邮箱</span><a href="mailto:songjiayun6@outlook.com">songjiayun6@outlook.com</a></div>
+                      <div><span class="ri-label" data-en="Phone" data-zh="电话">电话</span><span>+86 18030592010 / +44 7344567111</span></div>
+                      <div><span class="ri-label" data-en="Illustration" data-zh="插画主页">插画主页</span><a href="https://xhslink.com/m/6oNL1ztmssr" target="_blank" rel="noopener">Pocar1 (Rednote)</a></div>
+                      <div><span class="ri-label" data-en="Résumé" data-zh="简历">简历</span><a href="#" data-open-resume="1" data-en="View Résumé ->" data-zh="查看简历 ->">查看简历 -></a></div>
                     </div>
-
-                </section>
-            </div>
-
-
-        <!-- Vibecoding 分类弹出层（背景虚化 + 卡片漂浮） -->
-        <div class="vibe-modal" id="vibe-modal-tools" aria-hidden="true">
-            <div class="vibe-modal-backdrop"></div>
-            <button type="button" class="vibe-modal-close" aria-label="Close">&times;</button>
-            <div class="vibe-modal-scroll">
-                <div class="vibe-modal-head">
-                    <h2 data-en="Design Generator Tools" data-zh="设计生成器工具">Design Generator Tools</h2>
-                    <span class="vm-sub" data-en="Generative design tools you can use" data-zh="可直接上手的设计生成器">Generative design tools you can use</span>
+                  </div>
+                  <div class="works-group" id="works-group">
+                    <div class="works-intro">
+                        <div class="works-intro-name" id="works-intro-name">宋佳韵-简历</div>
+                        <p class="works-intro-text" id="works-intro-text">宋佳韵，设计师 + 插画师，目前就读于伦敦大学金史密斯学院计算艺术硕士（MA Computational Arts）。点击查看简历 PDF。邮箱 songjiayun6@outlook.com</p>
+                    </div>
+                    <div class="works-cover"><img id="works-cover-img" src="assets/resume-cover.jpg" alt=""></div>
+                  </div>
                 </div>
-                <div class="vibe-grid">
-                    <a class="vibe-proj" href="project-liquid.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/liquid-cover.jpg" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Generative Tool" data-zh="个人项目 · 生成式工具">SOLO · Generative Tool</div>
-                                <div class="vibe-proj-name" data-en="Liquid Type Generator" data-zh="流体字效果生成器">Liquid Type Generator</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-mixweight.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/mixweight-cover.jpg" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Typography Tool" data-zh="个人项目 · 排版工具">SOLO · Typography Tool</div>
-                                <div class="vibe-proj-name" data-en="Mixweight" data-zh="字重混排生成器">Mixweight</div>
-                            </div>
-                        </div>
-                    </a>
+                <div class="works-table">
+<a data-hl="#111111" class="works-row" data-resume="1" data-img="" data-intro-zh="宋佳韵，设计师 + 插画师，目前就读于伦敦大学金史密斯学院计算艺术硕士（MA Computational Arts）。点击查看简历 PDF。邮箱 songjiayun6@outlook.com" data-intro-en="Jiayun Song, designer + illustrator, currently studying MA Computational Arts at Goldsmiths, University of London. Click to view the résumé PDF. Email: songjiayun6@outlook.com" href="#" data-open-resume="1"><span class="wr-cat" data-en="About" data-zh="关于我">关于我</span><span class="wr-name" data-en="Jiayun Song — Résumé" data-zh="宋佳韵-简历">宋佳韵-简历</span><span class="wr-form" data-en="PDF Résumé" data-zh="PDF 简历">PDF 简历</span><span class="wr-year">—</span></a>
+<a data-hl="#a8c8f2" class="works-row" data-img="assets/ai-product-cover.jpg" data-intro-zh="AI 原生小程序：把小红书上散落的“赶不赶得上飞机”经验帖，变成一句话的即时判断——来得及 / 有点悬 / 来不及，附地铁图式路线和一条可执行建议。已上线小红书，覆盖上海浦东与成都天府。" data-intro-en="An AI-native mini-app that turns scattered “will I make my flight?” posts on Xiaohongshu (RED) into one instant verdict — In time / Cutting it close / Won&#x27;t make it — with a subway-map-style route and one actionable tip. Live on RED for Shanghai Pudong and Chengdu Tianfu." href="project-laideji.html"><span class="wr-cat" data-en="AI-Native Product" data-zh="AI 原生产品">AI 原生产品</span><span class="wr-name" data-en="GATEready" data-zh="来得及！GATEready">来得及！GATEready</span><span class="wr-form" data-en="Vibecoding · RED Mini-App" data-zh="Vibecoding · 小红书小程序">Vibecoding · 小红书小程序</span><span class="wr-year">2026</span></a>
+<a data-hl="#f7a8d0" class="works-row" data-img="assets/cover01.png" data-intro-zh="源于相亲角田野调查：把前数字时代的“模拟算法”重构成一间超现实肉铺。16 位候选人是挂在生鲜灯下的“肉样”，切换灯光即触发系统故障，露出被美化数据掩盖的真实人生。" data-intro-en="Born from fieldwork at Chinese matchmaking corners, this project rebuilds those pre-digital “analog algorithms” as a surreal butcher shop. Sixteen candidates hang as meat specimens under fresh-food lamps; toggling the light triggers a system glitch that exposes the real lives beneath the beautified data." href="project-01.html"><span class="wr-cat" data-en="Indie Game + AI Web" data-zh="独立游戏 + AI 网站">独立游戏 + AI 网站</span><span class="wr-name" data-en="MarriagEmArkeT" data-zh="MarriagEmArkeT">MarriagEmArkeT</span><span class="wr-form" data-en="Unity + HTML" data-zh="Unity + HTML">Unity + HTML</span><span class="wr-year">2026</span></a>
+<a data-hl="#f6ef7d" class="works-row" data-img="assets/cover02.png" data-intro-zh="玩家是一片三文鱼刺身，在算法凝视与消费主义下挣扎求生，躲避巨型筷子的程序化追捕——一场关于身体自主与客体化的荒诞思辨游戏。" data-intro-en="You play a slice of salmon sashimi struggling to survive under the algorithmic gaze and hyper-consumerism, dodging a pair of giant procedurally-animated chopsticks — an absurd, speculative game about bodily autonomy and objectification." href="project-02.html"><span class="wr-cat" data-en="AI Indie Game" data-zh="AI 独立游戏">AI 独立游戏</span><span class="wr-name" data-en="/imagine:salmon" data-zh="/imagine:salmon">/imagine:salmon</span><span class="wr-form" data-en="Unity Mocap Game" data-zh="Unity 动作捕捉游戏">Unity 动作捕捉游戏</span><span class="wr-year">2026</span></a>
+<div data-hl="#d9d9d9" class="works-row" data-img="assets/51.png" data-intro-zh="三个交互小品：数字神谕（合掌召唤天使答疑）、FragileWE（多人手势协作搭骨牌、一挥即毁）、生活的证明（123 张购物小票变成落入玻璃盒的塑料袋）。点击展开，分别进入。" data-intro-en="Three interactive pieces: Digital Oracle (prayer gesture summons an angel to answer), FragileWE (multiplayer gesture-built dominoes, destroyed with one swipe), and Proof of Living (123 shopping receipts falling as plastic bags into a glass box). Click to expand." role="button" tabindex="0"><span class="wr-cat" data-en="AI Interactive Web / Installation" data-zh="AI 交互网站 / 装置">AI 交互网站 / 装置</span><span class="wr-name" data-en="Interactive Vibecoding" data-zh="交互 Vibecoding">交互 Vibecoding</span><span class="wr-form" data-en="p5.js · ml5.js · Unity" data-zh="p5.js · ml5.js · Unity">p5.js · ml5.js · Unity</span><span class="wr-year">2025</span></div>
+<div class="works-subs" id="works-subs" hidden><a data-hl="#d9d9d9" class="works-row works-sub" data-img="assets/51.png" data-intro-zh="把“答案之书”重构成数字仪式：合掌祈祷召唤 3D 天使答疑，不满意就点击“烧掉”答案，获得一次数字宣泄。" data-intro-en="The “Book of Answers” reimagined as a digital ritual: press your palms together to summon a 3D angel; burn away answers you don&#x27;t like for a moment of digital catharsis." href="project-04.html"><span class="wr-cat" data-en="Digital Oracle" data-zh="数字神谕">数字神谕</span><span class="wr-name" data-en="Actually I&#x27;ve already decided, But I still want to ask..." data-zh="其实我已经决定了，但我还是想问问...">其实我已经决定了，但我还是想问问...</span><span class="wr-form" data-en="p5.js · ml5.js" data-zh="p5.js · ml5.js">p5.js · ml5.js</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/cover03.png" data-intro-zh="多人在线协作搭数字骨牌：建造需要几分钟的小心翼翼，摧毁只需一次挥手——关于建设与破坏极端不对称的交互作品。" data-intro-en="Anonymous users collaboratively place digital dominoes online: minutes of careful building, seconds of collapse — an interactive work on the asymmetry between creation and destruction." href="project-03.html"><span class="wr-cat" data-en="Multiplayer Gesture" data-zh="多人手势交互">多人手势交互</span><span class="wr-name" data-en="FragileWE" data-zh="FragileWE">FragileWE</span><span class="wr-form" data-en="p5.js · ml5.js · Socket.io" data-zh="p5.js · ml5.js · Socket.io">p5.js · ml5.js · Socket.io</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/proof-cover.jpg" data-intro-zh="把独居海外时收集的 123 张购物小票，变成按金额缩放、落入玻璃盒的透明塑料袋——冷冰冰的 JSON 数据与一堆杂乱袋子的碰撞。" data-intro-en="123 shopping receipts collected while living alone abroad become transparent plastic bags, scaled to their exact cost, falling into a glass box — cold JSON data colliding with a messy pile of bags." href="project-proof.html"><span class="wr-cat" data-en="Interactive Data Installation" data-zh="交互数据装置">交互数据装置</span><span class="wr-name" data-en="Proof of Living" data-zh="生活的证明">生活的证明</span><span class="wr-form" data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</span><span class="wr-year">2025</span></a></div>
+<a data-hl="#111111" class="works-row" data-img="assets/md-cover.jpg" data-intro-zh="动态图形实验：以 Cavalry 制作、Claude Code 辅助的动态设计作品。" data-intro-en="Motion graphics experiments made with Cavalry, assisted by Claude Code." href="project-motion.html"><span class="wr-cat" data-en="AI Motion Design" data-zh="AI 动态设计">AI 动态设计</span><span class="wr-name" data-en="404notfound" data-zh="404notfound">404notfound</span><span class="wr-form" data-en="Cavalry · Claude Code Assisted" data-zh="Cavalry · Claude Code 辅助">Cavalry · Claude Code 辅助</span><span class="wr-year">2026</span></a>
+<div data-hl="#002fa7" class="works-row" data-img="" data-intro-zh="ROOKIE 路克品牌活动视觉设计。（简介待补）" data-intro-en="Brand event visual design for ROOKIE. (Description to come.)" role="button" tabindex="0"><span class="wr-cat" data-en="Brand Event Visuals" data-zh="品牌活动视觉">品牌活动视觉</span><span class="wr-name" data-en="ROOKIE Brand Event Visual Design" data-zh="ROOKIE 路克品牌活动视觉设计">ROOKIE 路克品牌活动视觉设计</span><span class="wr-form" data-en="Illustrator + Vector Illustration" data-zh="Illustrator + 矢量插画">Illustrator + 矢量插画</span><span class="wr-year">2026</span></div>
+<a data-hl="#b3dcf2" class="works-row" data-img="assets/wks-cover.jpg" data-intro-zh="白金国际设计大赛优秀奖。在城市“存量更新”背景下，为成都五块石社区做视觉系统改造与品牌重塑，寻找“视觉噪音”与“市井烟火气”的平衡点，打造日常、开放、可更新的社区新生态。" data-intro-en="Excellence Award, Platinum Originality International Graphic Design Competition. Against the backdrop of urban regeneration, this project rebrands Chengdu&#x27;s Wukuaishi community — finding the balance between “visual noise” and street-level vitality to build an everyday, open, renewable community ecosystem." href="project-wks.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 &amp; 快闪活动视觉">五块石社区品牌更新 &amp; 快闪活动视觉</span><span class="wr-form" data-en="Illustrator · Photoshop" data-zh="Illustrator · Photoshop">Illustrator · Photoshop</span><span class="wr-year">2023</span></a>
+<a data-hl="#f8c48a" class="works-row" data-img="assets/meituan-autumn.png" data-intro-zh="以品牌 IP「美团袋鼠」组建「秋游团」：领队袋鼠举旗带队，穿行金色银杏之间，将美食 · 露营 · 门票 · 住宿 · 拍照打卡一站式串联——让每一次出游，都有美团同行。" data-intro-en="An “Autumn Outing Squad” built around the Meituan Kangaroo IP: a flag-waving leader heads a troop of kangaroos wandering through golden ginkgo trees, stringing food, camping, tickets, lodging and photo spots into one seamless journey." href="project-meituan.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Autumn Outing Season · Super Brand Day | 3D Key Visual Playbook" data-zh="秋游季 · 超级品牌日 | 3D 主视觉设计执行手册">秋游季 · 超级品牌日 | 3D 主视觉设计执行手册</span><span class="wr-form" data-en="AI Image Generation + Illustrator" data-zh="AI 生图 + Illustrator">AI 生图 + Illustrator</span><span class="wr-year">2026</span></a>
+<a data-hl="#bcc7a3" class="works-row" data-img="assets/cover04.png" data-intro-zh="成都玉林传统市场的数字化转型：整合空间计算、AR 食材识别与文化响应式 UI，为年轻一代搭建连接物理空间与动态在线世界的桥梁。" data-intro-en="A digital-first transformation of a traditional Chengdu food market: spatial computing, AR food identifiers and a culturally responsive UI bridging the physical market and the dynamic online world for a younger generation." href="project-05.html"><span class="wr-cat" data-en="UI/UX + AR" data-zh="UI/UX + AR">UI/UX + AR</span><span class="wr-name" data-en="Yulin Market App" data-zh="玉林综合市场 App">玉林综合市场 App</span><span class="wr-form" data-en="Figma + Spline" data-zh="Figma + Spline">Figma + Spline</span><span class="wr-year">2024</span></a>
+<a data-hl="#eef27a" class="works-row" data-img="assets/style1.jpg" data-intro-zh="一组艺术与平面海报作品，围绕视觉风格、字体与构图的系列尝试，可一张张翻看。" data-intro-en="A collection of art and graphic posters — experiments in visual style, typography and composition, viewable one by one." href="project-posters.html"><span class="wr-cat" data-en="Graphic Design" data-zh="平面设计">平面设计</span><span class="wr-name" data-en="Graphic Design Style Collection" data-zh="平面设计风格汇总展示">平面设计风格汇总展示</span><span class="wr-form" data-en="—" data-zh="—">—</span><span class="wr-year">—</span></a>
                 </div>
-            </div>
-        </div>
-
-        <div class="vibe-modal" id="vibe-modal-inter" aria-hidden="true">
-            <div class="vibe-modal-backdrop"></div>
-            <button type="button" class="vibe-modal-close" aria-label="Close">&times;</button>
-            <div class="vibe-modal-scroll">
-                <div class="vibe-modal-head">
-                    <h2 data-en="Interactive" data-zh="交互">Interactive</h2>
-                    <span class="vm-sub" data-en="Installations · web · projection &amp; games" data-zh="装置 · 网页 · 投影 · 游戏">Installations · web · projection &amp; games</span>
-                </div>
-                <div class="vibe-grid">
-                    <a class="vibe-proj" href="project-04.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/51.png" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Digital Oracle" data-zh="个人项目 · 数字神谕">SOLO · Digital Oracle</div>
-                                <div class="vibe-proj-name" data-en="Actually I've already decided, But I still want to ask..." data-zh="其实我已经决定了，但我还是想问问...">Actually I've already decided, But I still want to ask...</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-03.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/cover03.png" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Multiplayer Gesture" data-zh="个人项目 · 多人手势交互">SOLO · Multiplayer Gesture</div>
-                                <div class="vibe-proj-name" data-en="FragileWE" data-zh="FragileWE">FragileWE</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-eyes.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/eyes-cover.jpg" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Interactive Projection" data-zh="个人项目 · 交互投影">SOLO · Interactive Projection</div>
-                                <div class="vibe-proj-name" data-en="Animistic Gaze" data-zh="万物有灵的凝视">Animistic Gaze</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-proof.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/proof-cover.jpg" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Data Installation" data-zh="个人项目 · 交互数据装置">SOLO · Data Installation</div>
-                                <div class="vibe-proj-name" data-en="Proof of Living" data-zh="生活的证明">Proof of Living</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-sno.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/sno-cover.jpg" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Interactive Installation" data-zh="个人项目 · 交互装置">SOLO · Interactive Installation</div>
-                                <div class="vibe-proj-name" data-en="Second Nature Observatory" data-zh="第二自然观测站">Second Nature Observatory</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-02.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/cover02.png" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="TEAM OF 3 · Mocap Game" data-zh="三人团队 · 动捕游戏">TEAM OF 3 · Mocap Game</div>
-                                <div class="vibe-proj-name" data-en="/imagine:salmon" data-zh="/imagine:salmon">/imagine:salmon</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-01.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/cover01.png" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="SOLO · Web Archive &amp; Game" data-zh="个人项目 · 交互网页游戏">SOLO · Web Archive &amp; Game</div>
-                                <div class="vibe-proj-name" data-en="MarriagEmArkeT" data-zh="MarriagEmArkeT">MarriagEmArkeT</div>
-                            </div>
-                        </div>
-                    </a>
-                    <a class="vibe-proj" href="project-06.html">
-                        <div class="vibe-proj-inner">
-                            <div class="vibe-proj-cover"><img src="assets/cover05.png" alt="" loading="lazy"></div>
-                            <div class="vibe-proj-body">
-                                <div class="vibe-proj-tag" data-en="TEAM OF 2 · Interactive Narrative" data-zh="两人团队 · 交互叙事">TEAM OF 2 · Interactive Narrative</div>
-                                <div class="vibe-proj-name" data-en="It's so quiet, I thought we'd always have something to talk about" data-zh="好安静我以为我们永远有话说">It's so quiet, I thought we'd always have something to talk about</div>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </div>
-
-            <section id="info" class="info-section">
-                <h2 class="info-heading" data-en="Info" data-zh="个人简介">Info</h2>
-                <div class="info-content">
-                    <p data-en="Currently studying MA Computational Arts at Goldsmiths." data-zh="目前就读于伦敦大学金史密斯学院，攻读计算艺术硕士学位 (MA Computational Arts)。">Currently studying MA Computational Arts at Goldsmiths.</p>
-                    <p data-en="currently hold a Student Visa and am fully eligible to transition to the Graduate Route visa (PSW) independently upon graduation in Sept 2026, which will grant me full work authorization through 2028 without the need for sponsorship." data-zh="目前持有英国学生签证，预计 2026 年 9 月完成学业，2027 年 2 月拿到毕业证。">currently hold a Student Visa and am fully eligible to transition to the Graduate Route visa (PSW) independently upon graduation in Sept 2026, which will grant me full work authorization through 2028 without the need for sponsorship.</p>
-                </div>
-                
-                <ul class="contact-list">
-                    <li>
-                        <span class="contact-label" data-en="Email" data-zh="邮箱">Email</span> 
-                        <a href="mailto:songjiayun6@outlook.com" class="contact-link">songjiayun6@outlook.com</a>
-                    </li>
-                    <li>
-                        <span class="contact-label" data-en="Phone" data-zh="电话">Phone</span>
-                        <span>+86 18030592010 / +44 7344567111</span>
-                    </li>
-                    <li>
-                        <span class="contact-label" data-en="Illustration Blog" data-zh="插画主页">Illustration Blog</span> 
-                        <a href="https://xhslink.com/m/6oNL1ztmssr" target="_blank" class="contact-link">Pocar1 (in Rednote)</a>
-                    </li>
-                </ul>
             </section>
 
         </main>
@@ -1374,7 +982,7 @@
                     if (ph) { el.setAttribute('placeholder', ph); }
                 });
 
-                localStorage.setItem('portfolio-lang', lang);
+                try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
             }
 
             langCheckbox.addEventListener('change', () => {
@@ -1382,7 +990,7 @@
                 switchLang(lang);
             });
 
-            const savedLang = localStorage.getItem('portfolio-lang') || 'zh';
+            let savedLang = 'zh'; try { savedLang = localStorage.getItem('portfolio-lang') || 'zh'; } catch (e) {}
             switchLang(savedLang);
         });
 
@@ -1498,7 +1106,7 @@
 
 
     <!-- ICP 备案号（工信部要求，勿删） -->
-    <footer style="text-align:center;padding:1.9rem 1rem;background:#f4f4f4;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
+    <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
         <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 
@@ -1581,11 +1189,11 @@
     </script>
 
     <style>
-        /* 封面页：沿用原站风格（#f4f4f4 底、Helvetica、黑白描边、胶囊/圆角按钮） */
+        /* 封面页：沿用原站风格（#ffffff 底、Helvetica、黑白描边、胶囊/圆角按钮） */
         body.cover-lock { overflow: hidden; }
         #cover {
             position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 500;
-            background: #f4f4f4; color: #111;
+            background: #ffffff; color: #111;
             display: flex; flex-direction: column; overflow: hidden;
             font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
             transition: opacity .65s ease, transform .65s cubic-bezier(.2,.7,.2,1), visibility .65s;
@@ -1686,6 +1294,7 @@
 
         function enter() {
             if (!cover || cover.classList.contains('leaving')) return;
+            try { sessionStorage.setItem('portfolio-entered', '1'); } catch (e) {}
             if (window.__shapesExit) window.__shapesExit();
             document.body.classList.add('entered');
             cover.classList.add('leaving');
@@ -1697,7 +1306,16 @@
             }, 1080);
             setTimeout(function () { cover.remove(); }, 1750);
         }
-        document.getElementById('cover-enter').addEventListener('click', enter);
+        
+        // 已进入过 / 带锚点返回（如从作品详情页 BACK）→ 直接落在作品菜单，不回封面
+        try {
+            if (sessionStorage.getItem('portfolio-entered') === '1' || location.hash) {
+                if (cover) cover.remove();
+                document.body.classList.remove('cover-lock');
+            }
+        } catch (e) {}
+        var enterBtn = document.getElementById('cover-enter');
+        if (enterBtn) enterBtn.addEventListener('click', enter);
         document.addEventListener('keydown', function (e) {
             if (e.key === 'Enter' && document.body.classList.contains('cover-lock')) enter();
         });
@@ -1713,11 +1331,12 @@
         var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
         var bodies = [], mouse = { x: -9999, y: -9999 };
         var drag = null, spawnTimer = 0, last = performance.now(), running = true, exiting = false;
-        var palette = ['#3c82f6', '#eb4699', '#f19c38', '#ea4044', '#8a5cf6', '#54b9a7', '#ed712e', '#5bc67a'];
+        var palette = ['#111111', '#b5b5b5'];
+        var hoverPalette = ['#ff2e63', '#0091ff', '#ff8c00', '#7b5cff', '#00a878'];
         var kinds = ['circle', 'triangle', 'pentagon', 'flower'];
-        var MAX = 48;
+        var MAX = 58;
 
-        function targetCount() { return W < 640 ? 15 : (W < 1000 ? 24 : 34); }
+        function targetCount() { return W < 640 ? 25 : (W < 1000 ? 34 : 44); }
         function baseRadius() { return W < 640 ? 24 : (W < 1000 ? 33 : 42); }
         var lastBase = null;
         function resize() {
@@ -1736,6 +1355,7 @@
             bodies.forEach(function (b) {
                 b.x = Math.max(b.r, Math.min(W - b.r, b.x));
                 b.y = Math.min(H - b.r, b.y);
+                b.sleep = false; b.sleepTimer = 0;
             });
         }
         function spawn(x, y) {
@@ -1748,7 +1368,7 @@
                 r: r, angle: Math.random() * Math.PI * 2,
                 va: (Math.random() - 0.5) * 1.6,
                 kind: kinds[Math.floor(Math.random() * kinds.length)],
-                color: (Math.random() < 0.05 ? '#906a44' : palette[Math.floor(Math.random() * palette.length)]),
+                color: palette[Math.floor(Math.random() * palette.length)],
                 follow: Math.random() < 0.4, born: performance.now(),
                 flip: Math.random() * Math.PI * 2, vflip: (Math.random() - 0.5) * 7,
                 eyeX: 0, eyeY: 0,
@@ -1848,7 +1468,11 @@
             ctx.rotate(b.angle);
             ctx.scale(scale, scale);
             var r = b.r;
-            ctx.fillStyle = b.color;
+            var mdx = mouse.x - b.x, mdy = mouse.y - b.y;
+            if (mdx * mdx + mdy * mdy < b.r * b.r) {
+                if (!b.hoverColor) b.hoverColor = hoverPalette[Math.floor(Math.random() * hoverPalette.length)];
+            } else b.hoverColor = null;
+            ctx.fillStyle = b.hoverColor || b.color;
             ctx.beginPath();
             if (b.kind === 'circle') {
                 ctx.arc(0, 0, r, 0, Math.PI * 2);
@@ -1960,4 +1584,224 @@
         requestAnimationFrame(frame);
     })();
     </script>
+
+    <style>
+        /* 作品列表：上半区留白（封面右上 + 简介紧靠其左上），表格压下半区 */
+        .works { min-height: calc(100vh - 4rem); display: flex; flex-direction: column; }
+        .works-top { flex: 1; display: grid; grid-template-columns: 1fr min(420px, 38vw); gap: 2.5rem; align-items: start; padding: 2.5rem 0 3rem; }
+        .works-intro { justify-self: end; max-width: 360px; padding-top: .4rem; }
+        .works-intro-name { font-size: 1rem; font-weight: 600; margin-bottom: .6rem; }
+        .works-intro-text { font-size: .85rem; line-height: 1.7; color: #444; margin: 0; }
+        .works-cover { aspect-ratio: 4 / 3; background: #e9e9e9; overflow: hidden; }
+        .works-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: opacity .25s ease; }
+        .works-cover img.fading { opacity: .25; }
+        .works-table { border-bottom: 1px solid #111; }
+        .works-row { display: grid; grid-template-columns: 1.1fr 1.9fr 1.5fr .45fr; gap: 1.2rem; align-items: baseline;
+            padding: .85rem .6rem; border-top: 1px solid #111; color: #111; text-decoration: none; cursor: pointer;
+            font-size: .98rem; transition: background .15s ease, color .15s ease; }
+        .works-row .wr-cat, .works-row .wr-form, .works-row .wr-year { color: #555; }
+        .works-row .wr-name { font-weight: 500; }
+        .works-row .wr-year { text-align: right; }
+        .works-row:hover, .works-row.active { background: #111; color: #fff; }
+        .works-row:hover .wr-cat, .works-row:hover .wr-form, .works-row:hover .wr-year,
+        .works-row.active .wr-cat, .works-row.active .wr-form, .works-row.active .wr-year { color: #fff; }
+
+        /* 导航改到页面上方：横向顶栏，名字+作品列表在左，中英切换在右 */
+        .sidebar { width: 100%; height: 64px; flex-direction: row; align-items: center; gap: 10px;
+            padding: 0 2.5rem; border-right: none; border-bottom: 1px solid #111; }
+        .nav-pill, body.lang-zh .nav-pill { writing-mode: horizontal-tb; text-orientation: mixed; transform: none;
+            letter-spacing: 0; padding: 9px 18px; margin-bottom: 0; font-size: .85rem; }
+        .lang-toggle-container { order: 99; margin: 0 0 0 auto; flex-direction: row; gap: 6px; }
+        .switch { width: 44px; height: 26px; }
+        .slider:before { top: 2px; left: 2px; height: 20px; width: 20px; }
+        input:checked + .slider:before { transform: translate(18px, 0); }
+        .main-content { margin-left: 0; width: 100%; padding: 64px 2.5rem 2rem; }
+        .works { min-height: calc(100vh - 64px - 2rem); }
+        @media (max-width: 768px) {
+            .sidebar { padding: 0 1rem; justify-content: flex-start; }
+            .main-content { padding: 64px 1rem 1.5rem; }
+        }
+
+        /* 无导航栏；列表页一屏放完，不滚动 */
+        .main-content { padding: 1.6rem 2.5rem 1.2rem; }
+        .works { height: calc(100dvh - 2.8rem); min-height: 0; }
+        .works-top { padding: .4rem 0 1.6rem; min-height: 0; }
+        .works-cover { height: 100%; max-height: 34vh; aspect-ratio: auto; }
+        .works-row { padding: .62rem .6rem; font-size: .95rem; }
+        .works-sub { font-size: .9rem; }
+        @media (max-width: 768px) {
+            .main-content { padding: 1rem 1rem .8rem; }
+            .works { height: calc(100dvh - 1.8rem); }
+            .works-cover { max-height: 26vh; }
+            .works-row { padding: .5rem .4rem; font-size: .9rem; }
+        }
+
+        /* 略缩图不裁切：按图片原始比例完整显示 */
+        .works-cover { background: transparent; overflow: visible; height: auto; max-height: none; }
+        .works-cover img { width: 100%; height: auto; max-height: 38vh; object-fit: contain; object-position: top right; }
+        @media (max-width: 768px) { .works-cover img { max-height: 28vh; } }
+
+        /* 每行略缩图位置不同：简介+图片成组在上半区游走，字紧贴图片左侧 */
+        .works-top { position: relative; display: block; min-height: 42vh; }
+        .works-group { z-index: 2; }
+        .works-group { position: absolute; display: flex; gap: 1.6rem; align-items: flex-start; }
+        .works-intro { width: min(300px, 30vw); max-width: none; justify-self: auto; }
+        .works-cover img { width: 340px; max-width: 38vw; }
+        @media (max-width: 768px) {
+            .works-group { position: static; flex-direction: column; }
+            .works-intro { width: auto; order: 2; }
+            .works-cover { order: 1; }
+            .works-cover img { width: 100%; max-width: none; }
+        }
+
+        /* 悬停不用黑条：荧光笔标注，颜色取各封面主色调 */
+        .works-row:hover, .works-row.active { background: linear-gradient(180deg, transparent 14%, var(--hl, #d9d9d9) 14%, var(--hl, #d9d9d9) 86%, transparent 86%); color: #111; }
+        .works-row:hover .wr-cat, .works-row:hover .wr-form, .works-row:hover .wr-year,
+        .works-row.active .wr-cat, .works-row.active .wr-form, .works-row.active .wr-year { color: #333; }
+
+        /* 荧光笔只在有字的地方，微微向右下错位，像叠印误差 */
+        .works-row:hover, .works-row.active { background: none; }
+        .works-row .wr-cat, .works-row .wr-name, .works-row .wr-form, .works-row .wr-year {
+            position: relative; z-index: 0; justify-self: start; }
+        .works-row .wr-year { justify-self: end; }
+        .works-row .wr-cat::before, .works-row .wr-name::before,
+        .works-row .wr-form::before, .works-row .wr-year::before {
+            content: ""; position: absolute; z-index: -1;
+            left: -2px; right: -4px; top: 12%; bottom: 2%;
+            background: var(--hl, #d9d9d9);
+            transform: translate(3px, 2px);
+            opacity: 0; }
+        .works-row:hover .wr-cat::before, .works-row:hover .wr-name::before,
+        .works-row:hover .wr-form::before, .works-row:hover .wr-year::before,
+        .works-row.active .wr-cat::before, .works-row.active .wr-name::before,
+        .works-row.active .wr-form::before, .works-row.active .wr-year::before { opacity: 1; }
+        .works-row[data-hl="#111111"]:hover, .works-row[data-hl="#111111"].active,
+        .works-row[data-hl="#002fa7"]:hover, .works-row[data-hl="#002fa7"].active { color: #fff; }
+        .works-row[data-hl="#111111"]:hover .wr-cat, .works-row[data-hl="#111111"]:hover .wr-form, .works-row[data-hl="#111111"]:hover .wr-year,
+        .works-row[data-hl="#111111"].active .wr-cat, .works-row[data-hl="#111111"].active .wr-form, .works-row[data-hl="#111111"].active .wr-year,
+        .works-row[data-hl="#002fa7"]:hover .wr-cat, .works-row[data-hl="#002fa7"]:hover .wr-form, .works-row[data-hl="#002fa7"]:hover .wr-year,
+        .works-row[data-hl="#002fa7"].active .wr-cat, .works-row[data-hl="#002fa7"].active .wr-form, .works-row[data-hl="#002fa7"].active .wr-year { color: #fff; }
+
+        /* 简历行悬停：宽窄屏一致，只显示左上两行名字 + 右上 PORTFOLIO，不显示信息面板 */
+        .resume-info { position: relative; padding-top: .4rem; }
+        .resume-info .ri-name, .resume-info .ri-intro, .resume-info .ri-grid { display: none !important; }
+        .ri-name-narrow { display: block; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+        .ri-portfolio-narrow { display: block; position: absolute; right: 0; top: .4rem; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+        .works-sub { padding-left: 2.2rem; font-size: .92rem; background: #fff; }
+        @media (max-width: 768px) {
+            .works-top { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 1rem; }
+            .works-intro { justify-self: start; max-width: none; order: 2; }
+            .works-cover { order: 1; }
+            .works-row { grid-template-columns: 1fr auto; gap: .3rem 1rem; }
+            .works-row .wr-cat { display: none; }
+            .works-row .wr-form { grid-column: 1; font-size: .82rem; }
+            .works-row .wr-year { grid-row: 1; grid-column: 2; }
+        }
+    </style>
+    <script>
+    (function () {
+        var img = document.getElementById('works-cover-img');
+        var nameEl = document.getElementById('works-intro-name');
+        var textEl = document.getElementById('works-intro-text');
+        var rows = Array.prototype.slice.call(document.querySelectorAll('.works-row'));
+        var subs = document.getElementById('works-subs');
+        var current = rows[0];
+        function lang() { return document.body.classList.contains('lang-en') ? 'en' : 'zh'; }
+
+        var group = document.getElementById('works-group');
+        // [left%, top px, 图片宽 px] —— 每行一个位置，右上为主、左右高低错落
+        var spots = [
+            // [left%, top px, 图片宽, 简介位置: lt左上 lb左下 rt右上 rb右下]
+            [50, 0, 300, 'lt'], [46, 0, 340, 'lt'], [4, 30, 300, 'rt'], [30, 6, 370, 'rb'], [58, 44, 320, 'lb'],
+            [12, 0, 290, 'rb'], [40, 36, 350, 'lt'], [62, 10, 330, 'lb'], [0, 48, 380, 'rt'],
+            [24, 18, 310, 'lt'], [52, 2, 345, 'rb'], [8, 40, 360, 'lb'], [36, 8, 305, 'rt'], [56, 28, 335, 'lt']
+        ];
+        function place(row) {
+            if (!group || window.innerWidth <= 768) return;
+            var i = rows.indexOf(row);
+            var sp = spots[i % spots.length];
+            group.style.left = 'min(' + sp[0] + '%, calc(100% - 680px))';
+            group.style.top = sp[1] + 'px';
+            img.style.width = sp[2] + 'px';
+            var corner = sp[3] || 'lt';
+            group.style.flexDirection = (corner[0] === 'r') ? 'row-reverse' : 'row';
+            group.style.alignItems = (corner[1] === 'b') ? 'flex-end' : 'flex-start';
+        }
+
+        var resumeInfo = document.getElementById('resume-info');
+        function toggleResume(row) {
+            var isResume = row && row.getAttribute('data-resume');
+            if (resumeInfo) resumeInfo.hidden = !isResume;
+            if (group) group.style.display = isResume ? 'none' : '';
+        }
+        function show(row) {
+            if (!row) return;
+            current = row;
+            toggleResume(row);
+            place(row);
+            rows.forEach(function (r) { r.classList.toggle('active', r === row); });
+            var name = row.querySelector('.wr-name');
+            nameEl.textContent = name ? (name.getAttribute('data-' + lang()) || name.textContent) : '';
+            textEl.textContent = row.getAttribute('data-intro-' + lang()) || '';
+            var src = row.getAttribute('data-img');
+            if (src) {
+                if (!img.getAttribute('src') || img.getAttribute('src').indexOf(src) === -1) {
+                    img.classList.add('fading');
+                    var pre = new Image();
+                    pre.onload = function () { img.src = src; img.classList.remove('fading'); };
+                    pre.onerror = function () { img.classList.remove('fading'); };
+                    pre.src = src;
+                }
+                img.style.visibility = 'visible';
+            } else {
+                img.removeAttribute('src');
+                img.style.visibility = 'hidden';
+            }
+        }
+        rows.forEach(function (row) { row.style.setProperty('--hl', row.getAttribute('data-hl') || '#d9d9d9'); });
+        rows.forEach(function (row, i) {
+            row.addEventListener('mouseenter', function () { show(row); });
+            row.addEventListener('focus', function () { show(row); });
+            if (!row.getAttribute('href')) {
+                row.addEventListener('click', function () {
+                    show(row);
+                    if (subs && i === 4) subs.hidden = !subs.hidden;
+                });
+            }
+        });
+        var checkbox = document.getElementById('lang-checkbox');
+        if (checkbox) checkbox.addEventListener('change', function () { setTimeout(function () { show(current); }, 60); });
+        show(rows[0]);
+    })();
+    </script>
+
+    <div id="resume-modal" hidden>
+        <button id="resume-back" type="button" aria-label="返回">&#8592;</button>
+        <img src="assets/resume-full.jpg" alt="宋佳韵简历">
+    </div>
+    <style>
+        #resume-modal { position: fixed; inset: 0; z-index: 6000; display: flex; align-items: center; justify-content: center;
+            background: rgba(255,255,255,.55); backdrop-filter: blur(18px) saturate(1.05); -webkit-backdrop-filter: blur(18px) saturate(1.05);
+            cursor: zoom-out; }
+        #resume-modal[hidden] { display: none; }
+        #resume-back { position: fixed; top: 1.4rem; left: 1.6rem; z-index: 1;
+            width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e2e2e2;
+            background: #fff; color: #111; font-size: 1.25rem; line-height: 1; cursor: pointer;
+            display: flex; align-items: center; justify-content: center;
+            transition: background .25s ease, color .25s ease, border-color .25s ease; }
+        #resume-back:hover { background: #111; color: #fff; border-color: #111; }
+        #resume-modal img { max-height: 92vh; max-width: min(92vw, 760px); width: auto; height: auto;
+            box-shadow: 0 24px 70px rgba(0,0,0,.28); }
+    </style>
+    <script>
+    (function () {
+        var modal = document.getElementById('resume-modal');
+        document.querySelectorAll('[data-open-resume]').forEach(function (el) {
+            el.addEventListener('click', function (e) { e.preventDefault(); modal.hidden = false; });
+        });
+        modal.addEventListener('click', function () { modal.hidden = true; });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.hidden = true; });
+    })();
+    </script>
+
 </body>
