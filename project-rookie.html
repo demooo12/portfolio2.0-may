@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motion Design 动态设计 - Jiayun Song</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { font-size: 15px; }
+        body {
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #ffffff; color: #111; line-height: 1.2; overflow-x: hidden;
+        }
+        .container { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 60px; position: fixed; top: 0; left: 0; height: 100vh;
+            border-right: 1px solid #111; display: flex; flex-direction: column;
+            align-items: center; padding: 1.5rem 0; background: #ffffff; z-index: 100;
+        }
+        .nav-pill {
+            writing-mode: vertical-rl; text-orientation: mixed; transform: rotate(180deg);
+            border: 1px solid #111; border-radius: 50px; padding: 15px 6px; margin-bottom: 10px;
+            font-size: 0.8rem; text-transform: uppercase; text-decoration: none;
+            color: #111; font-weight: bold; background: #fff; transition: all 0.3s ease;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .nav-pill:hover { background: #111; color: #fff; }
+
+        .main-content { margin-left: 60px; padding: 2rem 2.5rem; width: calc(100% - 60px); }
+
+        .link-group { margin-bottom: 3rem; display: flex; flex-wrap: wrap; gap: 10px; }
+        .action-btn {
+            display: inline-block; text-decoration: none; color: #111; font-weight: bold;
+            font-family: monospace; text-transform: uppercase; border: 1px solid #111;
+            padding: 8px 15px; border-radius: 20px; transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .action-btn:hover { background: #111; color: #fff; }
+
+        .detail-header { margin-bottom: 2rem; }
+        .detail-title { font-size: clamp(2.6rem, 5vw, 4.6rem); font-weight: 400; line-height: 1.05; margin-bottom: 0.5rem; letter-spacing: -0.02em; }
+
+        .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
+        .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
+        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #cccccc; padding-bottom: 2px; }
+        .header-tags-actions .link-group { margin-bottom: 0; }
+
+        .meta-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid #111; border-bottom: 2px solid #111; margin-bottom: 3rem; }
+        .meta-item { padding: 1rem 1rem 1rem 0; border-right: 1px solid #111; display: flex; flex-direction: column; gap: 5px; }
+        .meta-item:last-child { border-right: none; padding-right: 0; }
+        .meta-label { font-family: monospace; font-size: 0.75rem; text-transform: uppercase; color: #555; }
+        .meta-value { font-size: 1rem; font-weight: bold; }
+
+        .detail-text-section { margin-bottom: 2rem; }
+        .section-heading { font-size: 1.5rem; font-weight: 400; text-transform: uppercase; margin-bottom: 1rem; }
+        .editorial-text { font-size: 1.1rem; color: #333; line-height: 1.5; }
+        .editorial-text p { margin-bottom: 1.5rem; }
+
+        .lang-toggle-container { margin-bottom: 30px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+        .switch { position: relative; display: inline-block; width: 30px; height: 54px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #eee; border: 1px solid #111; transition: .4s; border-radius: 34px; }
+        .slider:before { position: absolute; content: ""; height: 22px; width: 22px; left: 3px; top: 4px; background-color: #111; transition: .4s; border-radius: 50%; }
+        input:checked + .slider:before { transform: translateY(22px); }
+        .lang-label { font-family: monospace; font-size: 0.7rem; font-weight: bold; }
+
+        body.lang-zh .nav-pill { writing-mode: vertical-rl; text-orientation: upright; transform: none; letter-spacing: 0.15em; padding: 15px 6px; }
+
+        .proj-media { margin-top: 1rem; }
+        .proj-media img, .proj-media video { width: 100%; display: block; border-radius: 8px; margin-bottom: 1.4rem; background: #000; }
+        .media-cap { font-family: monospace; font-size: 0.78rem; color: #999; margin: -0.9rem 0 2.2rem; letter-spacing: .03em; }
+
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #cccccc; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
+            .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
+            .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
+            .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
+            .meta-item { border-bottom: 1px solid #cccccc; padding: 1rem 0; }
+            .meta-item:nth-child(even) { border-right: none; padding-left: 1rem; }
+            .lang-toggle-container { flex-direction: row; margin-bottom: 0; gap: 5px; }
+            .switch { width: 44px; height: 26px; }
+            input:checked + .slider:before { transform: translate(18px, 0); }
+            .slider:before { top: 2px; left: 2px; height: 20px; width: 20px; }
+            body.lang-zh .nav-pill { writing-mode: horizontal-tb; letter-spacing: 0; }
+        }
+    </style>
+
+    <style>
+    /* 正文整体小一号，段落之间不分块 */
+    .main-content p, .main-content li { font-size: .84rem; line-height: 1.65; }
+    .main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading { font-size: .82rem; font-weight: 600; margin-bottom: .6rem; }
+    .main-content figcaption, .main-content .caption, .main-content .meta, .main-content .meta-label, .main-content .meta-value { font-size: .74rem; line-height: 1.6; }
+    .main-content section { margin-bottom: 1.8rem; padding-bottom: 0; border-bottom: none; gap: 1.5rem; }
+    .main-content img, .main-content video { margin-bottom: .8rem; }
+    </style>
+</head>
+<body class="lang-zh">
+
+    <div class="container">
+        <input type="checkbox" id="lang-checkbox" style="display:none">
+
+        <div class="page-head">
+        <button class="back-circle" type="button" aria-label="返回作品列表" onclick="location.href='index.html#works'">&#8592;</button>
+        <div class="head-tags-col">
+            <div class="ht-main" data-en="Team of Three (In Progress)" data-zh="三人合作项目（进行中）">三人合作项目（进行中）</div>
+            <div data-en="BRAND EVENT VISUALS" data-zh="品牌活动视觉">品牌活动视觉</div><div class="ht-role" data-en="Key Visual Design" data-zh="活动主视觉设计">活动主视觉设计</div>
+        </div>
+        <div class="head-info">
+            <h1 data-en="ROOKIE Brand Event Visual Design (In Progress)" data-zh="ROOKIE 路克品牌活动视觉设计（进行中）">ROOKIE 路克品牌活动视觉设计（进行中）</h1><p class="head-tools" data-en="Illustrator + Vector Illustration" data-zh="Illustrator + 矢量插画">Illustrator + 矢量插画</p><p class="head-year">2026</p>
+            
+        </div>
+    </div>
+
+        
+        <section class="work-hero">
+            <h2 data-en="ROOKIE Brand Event Visual Design (In Progress)" data-zh="ROOKIE 路克品牌活动视觉设计（进行中）">ROOKIE 路克品牌活动视觉设计（进行中）</h2>
+            <div class="hero-bl"><div class="ht-main" data-en="Team of Three (In Progress)" data-zh="三人合作项目（进行中）">三人合作项目（进行中）</div>
+            <div data-en="BRAND EVENT VISUALS" data-zh="品牌活动视觉">品牌活动视觉</div><div class="ht-role" data-en="Key Visual Design" data-zh="活动主视觉设计">活动主视觉设计</div></div>
+            <div class="hero-br"><div><span data-en="Illustrator + Vector Illustration" data-zh="Illustrator + 矢量插画">Illustrator + 矢量插画</span></div><div>2026</div></div>
+        </section>
+        <main class="main-content">
+
+            <section class="proj-media"><img src="assets/rookie-long.jpg" alt="ROOKIE 年会主视觉设计" loading="lazy" style="width:100%;display:block;"></section>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const langCheckbox = document.getElementById('lang-checkbox');
+            const body = document.body;
+
+            function switchLang(lang) {
+                langCheckbox.checked = (lang === 'zh');
+                if (lang === 'zh') { body.classList.remove('lang-en'); body.classList.add('lang-zh'); }
+                else { body.classList.remove('lang-zh'); body.classList.add('lang-en'); }
+
+                document.querySelectorAll('[data-en]').forEach(el => {
+                    const newText = el.getAttribute(`data-${lang}`);
+                    if (newText) { el.innerHTML = newText; }
+                });
+                try { localStorage.setItem('portfolio-lang', lang); } catch (e) {}
+            }
+
+            langCheckbox.addEventListener('change', () => {
+                switchLang(langCheckbox.checked ? 'zh' : 'en');
+            });
+
+            let savedLang = 'zh'; try { savedLang = localStorage.getItem('portfolio-lang') || 'zh'; } catch (e) {}
+            switchLang(savedLang);
+        });
+    </script>
+
+    <script>
+    (function () {
+        var vids = document.querySelectorAll('video');
+        if (!vids.length || !('IntersectionObserver' in window)) return;
+        var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (e) {
+                var v = e.target;
+                if (e.isIntersecting) { var p = v/*no autoplay*/; if (p && p.catch) p.catch(function(){}); }
+                else { v.pause(); }
+            });
+        }, { rootMargin: '250px 0px', threshold: 0.01 });
+        vids.forEach(function (v) { io.observe(v); });
+    })();
+    </script>
+
+    <!-- ICP 备案号（工信部要求，勿删） -->
+    <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+    </footer>
+<style>.main-content{margin-left:0;width:100%}
+    /* ===== 顶部信息排版（与平面设计风格汇总展示页一致）+ 正文小一档 ===== */
+    .container { display: block; }
+    .page-head { position: relative; padding: 1.6rem 2rem 0; display: flex; align-items: flex-start; }
+    .back-circle { position: fixed; top: 1.4rem; left: 1.6rem; z-index: 500;
+        width: 46px; height: 46px; border-radius: 50%; border: 1px solid #e2e2e2;
+        background: #fff; color: #111; font-size: 1.25rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center; text-decoration: none; padding: 0;
+        transition: background .25s ease, color .25s ease, border-color .25s ease; }
+    .back-circle:hover { background: #111; color: #fff; border-color: #111; }
+    .head-tags-col { position: absolute; left: 50%; transform: translateX(-50%); top: 1.6rem;
+        font-size: .78rem; line-height: 1.65; color: #888; white-space: nowrap; }
+    .head-tags-col .ht-main { color: #111; font-weight: 600; font-size: .92rem; line-height: 1.65; }
+    .head-info { margin-left: auto; width: min(320px, 30vw); text-align: left; }
+    .head-info h1 { font-size: .92rem; font-weight: 600; line-height: 1.65; color: #111; }
+    .head-intro { font-size: .78rem; line-height: 1.65; color: #888; margin-top: 0; }
+    .head-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+    .head-actions .action-btn { font-size: .78rem; padding: .4rem .8rem; }
+    .main-content { margin-left: 0; width: 100%; padding: 2.2rem 2rem 3rem; }
+    .meta-grid { display: flex; flex-wrap: wrap; gap: 1rem 3rem; margin: 0 0 2.2rem; padding-top: 1.4rem; border-top: 1px solid #ddd; }
+    .meta-item { display: flex; flex-direction: column; gap: .2rem; }
+    .meta-label { font-family: monospace; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: #999; }
+    .meta-value { font-size: .82rem; color: #333; }
+    body { background: #ffffff; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+    .main-content p, .editorial-text p, .text-block p, .gallery-text p, .section-content p {
+        font-size: .92rem; line-height: 1.75; margin-bottom: 1.1rem; color: #222; }
+    .main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+        font-size: 1.05rem; font-weight: 600; line-height: 1.5; margin: 2rem 0 .8rem; color: #111; }
+    .media-cap, .media-label, .deck-label, figcaption { font-size: .78rem; color: #888; line-height: 1.6; }
+    .main-content img, .main-content video { max-width: 100%; height: auto; border-radius: 0; box-shadow: none; }
+    .main-content iframe { max-width: 100%; border-radius: 0; }
+    .detail-images img, .proj-media img, .proj-media video, .hero-media img { margin-bottom: 1.2rem; }
+    @media (max-width: 768px) {
+        .page-head { flex-direction: column; padding: 5.2rem 1.2rem 0; }
+        .head-tags-col { position: static; transform: none; order: 2; margin-top: 1rem; white-space: normal; }
+        .head-info { order: 1; margin-left: 0; width: 100%; }
+        .main-content { padding: 1.6rem 1.2rem 2.4rem; }
+    }
+
+    .page-head { position: fixed; top: 0; left: 0; right: 0; z-index: 400; background: linear-gradient(to bottom, #ffffff 78%, rgba(255,255,255,0)); padding-bottom: 3.4rem; pointer-events: none; }
+    .page-head a, .page-head .head-actions { pointer-events: auto; }
+    .main-content { padding-top: 7.5rem; }
+    .head-tools { font-size: .78rem; line-height: 1.65; color: #888; margin-top: 0; }
+    @media (max-width: 768px) { .main-content { padding-top: 13rem; } }
+
+    /* 名字列居中、三人合作项目（进行中）列靠右；渐变加宽 */
+    .page-head { background: linear-gradient(to bottom, #ffffff 72%, rgba(255,255,255,0)); padding-bottom: 4.6rem; min-height: 7.5rem; }
+    .head-tags-col { left: auto; right: 2rem; transform: none; text-align: left; }
+    .head-info { position: absolute; left: 65%; transform: translateX(-50%); top: 1.6rem; margin-left: 0; }
+    @media (max-width: 768px) {
+        .head-info { position: static; transform: none; }
+        .head-tags-col { position: static; }
+    }
+
+    /* 作品按钮放在页面约 30% 处 */
+    .head-actions { position: fixed; left: 30vw; top: 1.6rem; margin-top: 0; z-index: 401; }
+    @media (max-width: 768px) { .head-actions { position: static; margin-top: .8rem; } }
+
+    /* 按钮与标题/三人合作项目（进行中）并排，左侧 30% 处；白色圆角矩形 */
+    .head-actions { position: absolute; left: 20%; top: 1.6rem; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+    .head-actions .action-btn { white-space: nowrap; background: #fff; color: #111; border: 1px solid #e2e2e2; border-radius: 10px; padding: .45rem .9rem; font-size: .8rem; text-decoration: none;
+        transition: background .25s ease, color .25s ease, border-color .25s ease; }
+    .head-actions .action-btn:hover { background: #111; color: #fff; border-color: #111; }
+    @media (max-width: 768px) { .head-actions { position: static; margin-top: .8rem; } }
+
+    /* 顺序：名字一坨 / 几人团队 / 按钮 */
+    .head-info { left: 20%; }
+    .head-tags-col { left: 52%; right: auto; transform: translateX(-50%); }
+    .head-actions { left: auto; right: 2rem; align-items: flex-end; }
+    @media (max-width: 768px) {
+        .head-info, .head-tags-col, .head-actions { position: static; transform: none; }
+    }
+    .head-year { font-size: .78rem; line-height: 1.65; color: #888; margin-top: 0; }
+
+    /* 页眉纯色矩形，不用渐变；返回键与简历点开时完全一致（button 元素） */
+    .page-head { background: #ffffff; padding-bottom: 1.2rem; }
+
+    /* 返回键可点击；窗口缩小时页眉重新排，不和返回键打架 */
+    .back-circle { pointer-events: auto; }
+    @media (max-width: 1100px) {
+        .head-info { left: 6.5rem; transform: none; width: min(300px, 34vw); }
+        .head-tags-col { left: 58%; }
+    }
+    @media (max-width: 860px) {
+        .head-info { left: 6.5rem; width: min(260px, 42vw); }
+        .head-tags-col { display: none; }
+        .head-actions { right: 1.2rem; }
+        .head-actions .action-btn { font-size: .74rem; padding: .38rem .7rem; }
+    }
+    @media (max-width: 640px) {
+        .page-head { min-height: 8.5rem; }
+        .head-info { left: 1.6rem; top: 4.6rem; width: 60vw; }
+        .head-actions { top: 1.6rem; }
+    }
+
+    /* 开场一屏：正中间放作品名，底部左右小字 */
+    .work-hero { height: 50dvh; position: relative; }
+    .work-hero h2 { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%);
+        font-size: clamp(1.6rem, 3.4vw, 2.6rem); font-weight: 600; letter-spacing: -.01em; color: #111;
+        text-align: center; width: min(80vw, 900px); margin: 0; }
+    .work-hero .hero-bl, .work-hero .hero-br { position: absolute; bottom: 1.6rem; font-size: .78rem; line-height: 1.65; color: #888; }
+    .work-hero .hero-bl { left: 2rem; }
+    .work-hero .hero-br { right: 2rem; text-align: right; }
+    .work-hero .hero-bl b, .work-hero .hero-br b { color: #111; font-weight: 600; }
+    .main-content { padding-top: 2.2rem; }
+
+    /* 开场在时页眉隐藏，滑过开场后出现 */
+    .page-head { opacity: 0; transform: translateY(-12px); transition: opacity .45s ease, transform .45s ease; }
+    .page-head.head-show { opacity: 1; transform: none; }
+    .page-head:not(.head-show) .back-circle, .page-head:not(.head-show) .head-actions { pointer-events: none; }
+
+    /* 返回按钮一直在，只有页眉文字/按钮随开场出现 */
+    .page-head { opacity: 1; transform: none; background: transparent; transition: background .45s ease; }
+    .page-head.head-show { background: #ffffff; }
+    .page-head .head-info, .page-head .head-tags-col, .page-head .head-actions {
+        opacity: 0; transform: translateY(-12px); transition: opacity .45s ease, transform .45s ease; }
+    .page-head.head-show .head-info { opacity: 1; transform: translate(-50%, 0); }
+    .page-head.head-show .head-tags-col { opacity: 1; transform: translate(-50%, 0); }
+    .page-head.head-show .head-actions { opacity: 1; transform: none; }
+    @media (max-width: 1100px) { .page-head.head-show .head-info { transform: none; } }
+
+    .back-circle { z-index: 9999 !important; pointer-events: auto !important; }
+</style>
+<script>
+(function () {
+    var head = document.querySelector('.page-head');
+    var hero = document.querySelector('.work-hero');
+    if (!head || !hero) { if (head) head.classList.add('head-show'); return; }
+    function onScroll() {
+        head.classList.toggle('head-show', window.scrollY > hero.offsetHeight - 90);
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+})();
+</script>
+<style>
+/* 仿五块石：正文/小标题统一 12px #888 行高1.65，标题加粗 */
+.main-content p, .main-content li, .editorial-text, .editorial-text p,
+.text-block p, .gallery-text p, .section-content p {
+    font-size: 12px; line-height: 1.65; color: #888888; margin-bottom: .9rem; }
+.main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+    font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888;
+    letter-spacing: .02em; text-transform: none; margin: 1.8rem 0 .7rem; }
+.main-content figcaption, .main-content .caption, .proto-cap,
+.media-cap, .media-label, .deck-label {
+    font-size: 12px; line-height: 1.65; color: #888888; }
+.deck-label { border-top: none; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text, .main-content .editorial-text,
+.main-content .section-content, .main-content .detail-text-section {
+    font-size: 12px; line-height: 1.65; color: #888888; border-left: none; padding-left: 0; }
+.main-content .text-block strong, .main-content .gallery-text strong { font-weight: 700; color: #888888; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text { border-left: 3px solid #cccccc !important; padding-left: 1rem !important; }
+</style>
+<style>
+.detail-text-section { align-items: start; }
+.detail-text-section > .section-heading { margin-top: 0 !important; }
+</style>
+<style>
+.gallery-text { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.detail-text-section { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { gap: .6rem !important; }
+.narrative-gallery .section-heading { margin: 0 !important; }
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.main-content { width: 72% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+@media (max-width: 768px) { .main-content { width: 100% !important; } }
+</style>
+<style>
+.text-block, .text-block p, .gallery-text, .editorial-text, .editorial-text p { font-size: 12px !important; color: #888888 !important; line-height: 1.65 !important; }
+.text-block strong, .editorial-text strong { color: #888888 !important; }
+</style>
+</body>
+</html>

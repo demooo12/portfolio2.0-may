@@ -489,14 +489,10 @@
     <!-- ===== 封面页：游戏开始画面 ===== -->
     <div id="cover" role="dialog" aria-label="Portfolio cover">
         <canvas id="cover-shapes" aria-hidden="true"></canvas>
-        <div class="cover-stage">
+        <div class="cover-head"><div>宋佳韵<br>Jiayun.S</div><div class="ch-copy">copyright©2026jiayunsong</div><div>PORTFOLIO</div></div><div class="cover-stage">
             <h1 class="cover-hello"><span id="scramble-hello">Hi! 你好</span></h1>
             <p class="cover-intro"><span id="scramble-intro" data-en="I'm Jiayun Song, a designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。">我是宋佳韵，是一名设计师+插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用AI工具将创意灵感转化为现实。</span></p>
             <div class="cover-actions">
-                <div class="cover-lang" role="group" aria-label="Language">
-                    <button type="button" id="cover-lang-zh">中</button>
-                    <button type="button" id="cover-lang-en">EN</button>
-                </div>
                 <button type="button" id="cover-enter">
                     <span data-en="Enter Portfolio" data-zh="进入作品集">进入作品集</span><span class="cover-arrow">-&gt;</span>
                 </button>
@@ -518,7 +514,8 @@
                   <div class="resume-info" id="resume-info" hidden>
                     <div class="ri-name" data-en="Jiayun Song" data-zh="宋佳韵">宋佳韵</div>
                     <div class="ri-name-narrow">宋佳韵<br>Jiayun.S</div>
-                    <div class="ri-portfolio-narrow">PORTFOLIO</div>
+                    <div class="ri-copyright">copyright©2026jiayunsong</div>
+                    <div class="ri-portfolio-narrow">PORTFOLIO</div><div class="ri-contact-l" hidden>songjiayun6@outlook.com</div><div class="ri-contact-r" hidden>+86 18030592010<br>+44 7344567111</div>
                     <p class="ri-intro" data-en="Designer + illustrator dedicated to exploring the intersection of interactive technology, visual design, and user experience, and skilled at harnessing AI tools to bring creative inspirations to life." data-zh="设计师 + 插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用 AI 工具将创意灵感转化为现实。">设计师 + 插画师，致力于探索交互技术、视觉设计与用户体验的交汇点，并擅长利用 AI 工具将创意灵感转化为现实。</p>
                     <div class="ri-grid">
                       <div><span class="ri-label" data-en="Education" data-zh="教育">教育</span><span data-en="MA Computational Arts, Goldsmiths, University of London<br>BA Visual Communication Design, Sichuan University" data-zh="伦敦大学金史密斯学院 计算艺术硕士<br>四川大学 视觉传达设计学士">伦敦大学金史密斯学院 计算艺术硕士<br>四川大学 视觉传达设计学士</span></div>
@@ -538,17 +535,17 @@
                   </div>
                 </div>
                 <div class="works-table">
-<a data-hl="#111111" class="works-row" data-resume="1" data-img="" data-intro-zh="宋佳韵，设计师 + 插画师，目前就读于伦敦大学金史密斯学院计算艺术硕士（MA Computational Arts）。点击查看简历 PDF。邮箱 songjiayun6@outlook.com" data-intro-en="Jiayun Song, designer + illustrator, currently studying MA Computational Arts at Goldsmiths, University of London. Click to view the résumé PDF. Email: songjiayun6@outlook.com" href="#" data-open-resume="1"><span class="wr-cat" data-en="About" data-zh="关于我">关于我</span><span class="wr-name" data-en="Jiayun Song — Résumé" data-zh="宋佳韵-简历">宋佳韵-简历</span><span class="wr-form" data-en="PDF Résumé" data-zh="PDF 简历">PDF 简历</span><span class="wr-year">—</span></a>
-<a data-hl="#a8c8f2" class="works-row" data-img="assets/ai-product-cover.jpg" data-intro-zh="AI 原生小程序：把小红书上散落的“赶不赶得上飞机”经验帖，变成一句话的即时判断——来得及 / 有点悬 / 来不及，附地铁图式路线和一条可执行建议。已上线小红书，覆盖上海浦东与成都天府。" data-intro-en="An AI-native mini-app that turns scattered “will I make my flight?” posts on Xiaohongshu (RED) into one instant verdict — In time / Cutting it close / Won&#x27;t make it — with a subway-map-style route and one actionable tip. Live on RED for Shanghai Pudong and Chengdu Tianfu." href="project-laideji.html"><span class="wr-cat" data-en="AI-Native Product" data-zh="AI 原生产品">AI 原生产品</span><span class="wr-name" data-en="GATEready" data-zh="来得及！GATEready">来得及！GATEready</span><span class="wr-form" data-en="Vibecoding · RED Mini-App" data-zh="Vibecoding · 小红书小程序">Vibecoding · 小红书小程序</span><span class="wr-year">2026</span></a>
-<a data-hl="#f7a8d0" class="works-row" data-img="assets/cover01.png" data-intro-zh="源于相亲角田野调查：把前数字时代的“模拟算法”重构成一间超现实肉铺。16 位候选人是挂在生鲜灯下的“肉样”，切换灯光即触发系统故障，露出被美化数据掩盖的真实人生。" data-intro-en="Born from fieldwork at Chinese matchmaking corners, this project rebuilds those pre-digital “analog algorithms” as a surreal butcher shop. Sixteen candidates hang as meat specimens under fresh-food lamps; toggling the light triggers a system glitch that exposes the real lives beneath the beautified data." href="project-01.html"><span class="wr-cat" data-en="Indie Game + AI Web" data-zh="独立游戏 + AI 网站">独立游戏 + AI 网站</span><span class="wr-name" data-en="MarriagEmArkeT" data-zh="MarriagEmArkeT">MarriagEmArkeT</span><span class="wr-form" data-en="Unity + HTML" data-zh="Unity + HTML">Unity + HTML</span><span class="wr-year">2026</span></a>
-<a data-hl="#f6ef7d" class="works-row" data-img="assets/cover02.png" data-intro-zh="玩家是一片三文鱼刺身，在算法凝视与消费主义下挣扎求生，躲避巨型筷子的程序化追捕——一场关于身体自主与客体化的荒诞思辨游戏。" data-intro-en="You play a slice of salmon sashimi struggling to survive under the algorithmic gaze and hyper-consumerism, dodging a pair of giant procedurally-animated chopsticks — an absurd, speculative game about bodily autonomy and objectification." href="project-02.html"><span class="wr-cat" data-en="AI Indie Game" data-zh="AI 独立游戏">AI 独立游戏</span><span class="wr-name" data-en="/imagine:salmon" data-zh="/imagine:salmon">/imagine:salmon</span><span class="wr-form" data-en="Unity Mocap Game" data-zh="Unity 动作捕捉游戏">Unity 动作捕捉游戏</span><span class="wr-year">2026</span></a>
-<div data-hl="#d9d9d9" class="works-row" data-img="assets/51.png" data-intro-zh="三个交互小品：数字神谕（合掌召唤天使答疑）、FragileWE（多人手势协作搭骨牌、一挥即毁）、生活的证明（123 张购物小票变成落入玻璃盒的塑料袋）。点击展开，分别进入。" data-intro-en="Three interactive pieces: Digital Oracle (prayer gesture summons an angel to answer), FragileWE (multiplayer gesture-built dominoes, destroyed with one swipe), and Proof of Living (123 shopping receipts falling as plastic bags into a glass box). Click to expand." role="button" tabindex="0"><span class="wr-cat" data-en="AI Interactive Web / Installation" data-zh="AI 交互网站 / 装置">AI 交互网站 / 装置</span><span class="wr-name" data-en="Interactive Vibecoding" data-zh="交互 Vibecoding">交互 Vibecoding</span><span class="wr-form" data-en="p5.js · ml5.js · Unity" data-zh="p5.js · ml5.js · Unity">p5.js · ml5.js · Unity</span><span class="wr-year">2025</span></div>
-<div class="works-subs" id="works-subs" hidden><a data-hl="#d9d9d9" class="works-row works-sub" data-img="assets/51.png" data-intro-zh="把“答案之书”重构成数字仪式：合掌祈祷召唤 3D 天使答疑，不满意就点击“烧掉”答案，获得一次数字宣泄。" data-intro-en="The “Book of Answers” reimagined as a digital ritual: press your palms together to summon a 3D angel; burn away answers you don&#x27;t like for a moment of digital catharsis." href="project-04.html"><span class="wr-cat" data-en="Digital Oracle" data-zh="数字神谕">数字神谕</span><span class="wr-name" data-en="Actually I&#x27;ve already decided, But I still want to ask..." data-zh="其实我已经决定了，但我还是想问问...">其实我已经决定了，但我还是想问问...</span><span class="wr-form" data-en="p5.js · ml5.js" data-zh="p5.js · ml5.js">p5.js · ml5.js</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/cover03.png" data-intro-zh="多人在线协作搭数字骨牌：建造需要几分钟的小心翼翼，摧毁只需一次挥手——关于建设与破坏极端不对称的交互作品。" data-intro-en="Anonymous users collaboratively place digital dominoes online: minutes of careful building, seconds of collapse — an interactive work on the asymmetry between creation and destruction." href="project-03.html"><span class="wr-cat" data-en="Multiplayer Gesture" data-zh="多人手势交互">多人手势交互</span><span class="wr-name" data-en="FragileWE" data-zh="FragileWE">FragileWE</span><span class="wr-form" data-en="p5.js · ml5.js · Socket.io" data-zh="p5.js · ml5.js · Socket.io">p5.js · ml5.js · Socket.io</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/proof-cover.jpg" data-intro-zh="把独居海外时收集的 123 张购物小票，变成按金额缩放、落入玻璃盒的透明塑料袋——冷冰冰的 JSON 数据与一堆杂乱袋子的碰撞。" data-intro-en="123 shopping receipts collected while living alone abroad become transparent plastic bags, scaled to their exact cost, falling into a glass box — cold JSON data colliding with a messy pile of bags." href="project-proof.html"><span class="wr-cat" data-en="Interactive Data Installation" data-zh="交互数据装置">交互数据装置</span><span class="wr-name" data-en="Proof of Living" data-zh="生活的证明">生活的证明</span><span class="wr-form" data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</span><span class="wr-year">2025</span></a></div>
+<a data-hl="#111111" class="works-row" data-resume="1" data-img="" data-intro-zh="宋佳韵，设计师 + 插画师，目前就读于伦敦大学金史密斯学院计算艺术硕士（MA Computational Arts）。点击查看简历 PDF。邮箱 songjiayun6@outlook.com" data-intro-en="Jiayun Song, designer + illustrator, currently studying MA Computational Arts at Goldsmiths, University of London. Click to view the résumé PDF. Email: songjiayun6@outlook.com" href="#" data-open-resume="1"><span class="wr-cat" data-en="About" data-zh="关于我">关于我</span><span class="wr-name" data-en="Jiayun Song — Résumé" data-zh="宋佳韵-简历">宋佳韵-简历</span><span class="wr-form" data-en="PDF Résumé" data-zh="点击查看">点击查看</span><span class="wr-year">—</span></a>
+<a data-hl="#a8c8f2" class="works-row" data-img="assets/laideji-menu.png" data-intro-zh="AI 原生小程序：把小红书上散落的“赶不赶得上飞机”经验帖，变成一句话的即时判断——来得及 / 有点悬 / 来不及，附地铁图式路线和一条可执行建议。已上线小红书，覆盖上海浦东与成都天府。" data-intro-en="An AI-native mini-app that turns scattered “will I make my flight?” posts on Xiaohongshu (RED) into one instant verdict — In time / Cutting it close / Won&#x27;t make it — with a subway-map-style route and one actionable tip. Live on RED for Shanghai Pudong and Chengdu Tianfu." href="project-laideji.html"><span class="wr-cat" data-en="AI-Native Product" data-zh="AI 原生产品">AI 原生产品</span><span class="wr-name" data-en="GATEready" data-zh="来得及！GATEready">来得及！GATEready</span><span class="wr-form" data-en="Vibecoding · RED Mini-App" data-zh="Vibecoding · 小红书小程序">Vibecoding · 小红书小程序</span><span class="wr-year">2026</span></a>
+<a data-hl="#f7a8d0" class="works-row" data-img="assets/cover01.png" data-intro-zh="源于相亲角田野调查：把人民公园相亲角重构成一间超现实肉铺。16 位候选人是挂在生鲜灯下的“肉样”，你来扮演一个帮自己孩子找对象的家长，探索美化数据背后的真实人生。" data-intro-en="Born from fieldwork at Chinese matchmaking corners, this project rebuilds those pre-digital “analog algorithms” as a surreal butcher shop. Sixteen candidates hang as meat specimens under fresh-food lamps; toggling the light triggers a system glitch that exposes the real lives beneath the beautified data." href="project-01.html"><span class="wr-cat" data-en="Indie Game + AI Web" data-zh="独立游戏 + AI 网站">独立游戏 + AI 网站</span><span class="wr-name" data-en="MarriagEmArkeT" data-zh="MarriagEmArkeT">MarriagEmArkeT</span><span class="wr-form" data-en="Unity + HTML" data-zh="Unity + HTML">Unity + HTML</span><span class="wr-year">2026</span></a>
+<a data-hl="#f6ef7d" class="works-row" data-img="assets/cover02.png" data-intro-zh="玩家扮演一片三文鱼刺身，在消费主义下挣扎求生，躲避巨型筷子的程序化追捕——一场关于身体自主与客体化的荒诞思辨游戏。" data-intro-en="You play a slice of salmon sashimi struggling to survive under the algorithmic gaze and hyper-consumerism, dodging a pair of giant procedurally-animated chopsticks — an absurd, speculative game about bodily autonomy and objectification." href="project-02.html"><span class="wr-cat" data-en="AI Indie Game" data-zh="AI 独立游戏">AI 独立游戏</span><span class="wr-name" data-en="/imagine:salmon" data-zh="/imagine:salmon">/imagine:salmon</span><span class="wr-form" data-en="Unity Mocap Game" data-zh="Unity 动作捕捉游戏">Unity 动作捕捉游戏</span><span class="wr-year">2026</span></a>
+<div data-hl="#d9d9d9" class="works-row" data-img="assets/51.png" data-intro-zh="三个交互小品：数字神谕、FragileWE、生活的证明。点击展开，分别进入。" data-intro-en="Three interactive pieces: Digital Oracle (prayer gesture summons an angel to answer), FragileWE (multiplayer gesture-built dominoes, destroyed with one swipe), and Proof of Living (123 shopping receipts falling as plastic bags into a glass box). Click to expand." role="button" tabindex="0"><span class="wr-cat" data-en="AI Creative Interaction" data-zh="AI 创意交互">AI 创意交互</span><span class="wr-name" data-en="Creative Interaction — 3 Experimental Works" data-zh="创意交互-3则尝试作品">创意交互-3则尝试作品</span><span class="wr-form" data-en="p5.js · ml5.js · Unity" data-zh="p5.js · ml5.js · Unity">p5.js · ml5.js · Unity</span><span class="wr-year">2025</span></div>
+<div class="works-subs" id="works-subs" hidden><a data-hl="#d9d9d9" class="works-row works-sub" data-img="assets/51.png" data-intro-zh="把“答案之书”重构成数字仪式：合掌祈祷召唤 3D 天使答疑，不满意就点击“烧掉”答案，获得一次数字宣泄。" data-intro-en="The “Book of Answers” reimagined as a digital ritual: press your palms together to summon a 3D angel; burn away answers you don&#x27;t like for a moment of digital catharsis." href="project-04.html"><span class="wr-cat" data-en="Creative Gesture Interaction" data-zh="创意手势交互">创意手势交互</span><span class="wr-name" data-en="Actually I&#x27;ve already decided, But I still want to ask..." data-zh="其实我已经决定了，但我还是想问问...">其实我已经决定了，但我还是想问问...</span><span class="wr-form" data-en="p5.js · ml5.js" data-zh="p5.js · ml5.js">p5.js · ml5.js</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/cover03.png" data-intro-zh="多人在线协作搭数字骨牌：建造需要几分钟的小心翼翼，摧毁只需一次挥手——关于建设与破坏极端不对称的交互作品。" data-intro-en="Anonymous users collaboratively place digital dominoes online: minutes of careful building, seconds of collapse — an interactive work on the asymmetry between creation and destruction." href="project-03.html"><span class="wr-cat" data-en="Multiplayer Gesture" data-zh="多人手势交互">多人手势交互</span><span class="wr-name" data-en="FragileWE" data-zh="FragileWE">FragileWE</span><span class="wr-form" data-en="p5.js · ml5.js · Socket.io" data-zh="p5.js · ml5.js · Socket.io">p5.js · ml5.js · Socket.io</span><span class="wr-year">2025</span></a><a class="works-row works-sub" data-img="assets/proof-cover.jpg" data-intro-zh="把独居海外时收集的 123 张购物小票，变成按金额缩放、落入玻璃盒的透明塑料袋——冷冰冰的 JSON 数据与一堆杂乱袋子的碰撞。" data-intro-en="123 shopping receipts collected while living alone abroad become transparent plastic bags, scaled to their exact cost, falling into a glass box — cold JSON data colliding with a messy pile of bags." href="project-proof.html"><span class="wr-cat" data-en="Interactive Dataset" data-zh="交互数据集">交互数据集</span><span class="wr-name" data-en="Proof of Living" data-zh="Proof of Living 生活的证明">Proof of Living 生活的证明</span><span class="wr-form" data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</span><span class="wr-year">2025</span></a></div>
 <a data-hl="#111111" class="works-row" data-img="assets/md-cover.jpg" data-intro-zh="动态图形实验：以 Cavalry 制作、Claude Code 辅助的动态设计作品。" data-intro-en="Motion graphics experiments made with Cavalry, assisted by Claude Code." href="project-motion.html"><span class="wr-cat" data-en="AI Motion Design" data-zh="AI 动态设计">AI 动态设计</span><span class="wr-name" data-en="404notfound" data-zh="404notfound">404notfound</span><span class="wr-form" data-en="Cavalry · Claude Code Assisted" data-zh="Cavalry · Claude Code 辅助">Cavalry · Claude Code 辅助</span><span class="wr-year">2026</span></a>
-<div data-hl="#002fa7" class="works-row" data-img="" data-intro-zh="ROOKIE 路克品牌活动视觉设计。（简介待补）" data-intro-en="Brand event visual design for ROOKIE. (Description to come.)" role="button" tabindex="0"><span class="wr-cat" data-en="Brand Event Visuals" data-zh="品牌活动视觉">品牌活动视觉</span><span class="wr-name" data-en="ROOKIE Brand Event Visual Design" data-zh="ROOKIE 路克品牌活动视觉设计">ROOKIE 路克品牌活动视觉设计</span><span class="wr-form" data-en="Illustrator + Vector Illustration" data-zh="Illustrator + 矢量插画">Illustrator + 矢量插画</span><span class="wr-year">2026</span></div>
-<a data-hl="#b3dcf2" class="works-row" data-img="assets/wks-cover.jpg" data-intro-zh="白金国际设计大赛优秀奖。在城市“存量更新”背景下，为成都五块石社区做视觉系统改造与品牌重塑，寻找“视觉噪音”与“市井烟火气”的平衡点，打造日常、开放、可更新的社区新生态。" data-intro-en="Excellence Award, Platinum Originality International Graphic Design Competition. Against the backdrop of urban regeneration, this project rebrands Chengdu&#x27;s Wukuaishi community — finding the balance between “visual noise” and street-level vitality to build an everyday, open, renewable community ecosystem." href="project-wks.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 &amp; 快闪活动视觉">五块石社区品牌更新 &amp; 快闪活动视觉</span><span class="wr-form" data-en="Illustrator · Photoshop" data-zh="Illustrator · Photoshop">Illustrator · Photoshop</span><span class="wr-year">2023</span></a>
-<a data-hl="#f8c48a" class="works-row" data-img="assets/meituan-autumn.png" data-intro-zh="以品牌 IP「美团袋鼠」组建「秋游团」：领队袋鼠举旗带队，穿行金色银杏之间，将美食 · 露营 · 门票 · 住宿 · 拍照打卡一站式串联——让每一次出游，都有美团同行。" data-intro-en="An “Autumn Outing Squad” built around the Meituan Kangaroo IP: a flag-waving leader heads a troop of kangaroos wandering through golden ginkgo trees, stringing food, camping, tickets, lodging and photo spots into one seamless journey." href="project-meituan.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Autumn Outing Season · Super Brand Day | 3D Key Visual Playbook" data-zh="秋游季 · 超级品牌日 | 3D 主视觉设计执行手册">秋游季 · 超级品牌日 | 3D 主视觉设计执行手册</span><span class="wr-form" data-en="AI Image Generation + Illustrator" data-zh="AI 生图 + Illustrator">AI 生图 + Illustrator</span><span class="wr-year">2026</span></a>
-<a data-hl="#bcc7a3" class="works-row" data-img="assets/cover04.png" data-intro-zh="成都玉林传统市场的数字化转型：整合空间计算、AR 食材识别与文化响应式 UI，为年轻一代搭建连接物理空间与动态在线世界的桥梁。" data-intro-en="A digital-first transformation of a traditional Chengdu food market: spatial computing, AR food identifiers and a culturally responsive UI bridging the physical market and the dynamic online world for a younger generation." href="project-05.html"><span class="wr-cat" data-en="UI/UX + AR" data-zh="UI/UX + AR">UI/UX + AR</span><span class="wr-name" data-en="Yulin Market App" data-zh="玉林综合市场 App">玉林综合市场 App</span><span class="wr-form" data-en="Figma + Spline" data-zh="Figma + Spline">Figma + Spline</span><span class="wr-year">2024</span></a>
+<a data-hl="#002fa7" class="works-row" href="project-rookie.html" data-img="assets/rookie-cover.png" data-intro-zh="ROOKIE 路克十五周年庆典活动主视觉设计（进行中）：以「RISE A ROOKIE」为核心口号，围绕「让无限可能发生 / 生意向上」双主题，延续新秀精神——永远敢试、敢突破，把 15 年节点做成再出发的起点。" data-intro-en="Key visual design for ROOKIE's 15th anniversary celebration (in progress): built around the slogan RISE A ROOKIE and the dual themes of infinite possibility and upward growth, turning the 15-year milestone into a new starting point." role="button" tabindex="0"><span class="wr-cat" data-en="Brand Event Visuals" data-zh="品牌活动视觉">品牌活动视觉</span><span class="wr-name" data-en="ROOKIE Brand Event Visual Design (In Progress)" data-zh="ROOKIE 路克品牌活动视觉设计（进行中）">ROOKIE 路克品牌活动视觉设计（进行中）</span><span class="wr-form" data-en="Illustrator + Vector Illustration" data-zh="Illustrator + 矢量插画">Illustrator + 矢量插画</span><span class="wr-year">2026</span></a>
+<a data-hl="#b3dcf2" class="works-row" data-img="assets/wks-cover.jpg" data-intro-zh="获白金国际设计大赛优秀奖<br>在城市“存量更新”背景下，为成都五块石社区做视觉系统改造与品牌重塑，寻找“视觉噪音”与“市井烟火气”的平衡点，打造日常、开放、可更新的社区新生态。" data-intro-en="Excellence Award, Platinum Originality International Graphic Design Competition. Against the backdrop of urban regeneration, this project rebrands Chengdu&#x27;s Wukuaishi community — finding the balance between “visual noise” and street-level vitality to build an everyday, open, renewable community ecosystem." href="project-wks.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Wukuaishi Community Rebranding" data-zh="五块石社区品牌更新 &amp; 快闪活动视觉">五块石社区品牌更新 &amp; 快闪活动视觉</span><span class="wr-form" data-en="Illustrator · Photoshop" data-zh="Illustrator · Photoshop">Illustrator · Photoshop</span><span class="wr-year">2023</span></a>
+<a data-hl="#f8c48a" class="works-row" data-img="assets/meituan-menu.png" data-intro-zh="以品牌 IP「美团袋鼠」组建「秋游团」：领队袋鼠举旗带队，穿行金色银杏之间，将美食 · 露营 · 门票 · 住宿 · 拍照打卡一站式串联——让每一次出游，都有美团同行。" data-intro-en="An “Autumn Outing Squad” built around the Meituan Kangaroo IP: a flag-waving leader heads a troop of kangaroos wandering through golden ginkgo trees, stringing food, camping, tickets, lodging and photo spots into one seamless journey." href="project-meituan.html"><span class="wr-cat" data-en="Brand Design" data-zh="品牌设计">品牌设计</span><span class="wr-name" data-en="Autumn Outing Season · Super Brand Day | 3D Key Visual Playbook" data-zh="秋游季 · 超级品牌日 | 3D 主视觉设计执行手册">秋游季 · 超级品牌日 | 3D 主视觉设计执行手册</span><span class="wr-form" data-en="AI Image Generation + Illustrator" data-zh="AI 生图 + Illustrator">AI 生图 + Illustrator</span><span class="wr-year">2026</span></a>
+<a data-hl="#bcc7a3" class="works-row" data-img="assets/yulin-cover.png" data-intro-zh="成都玉林传统市场的数字化转型：整合空间计算、AR 食材识别与文化响应式 UI，为年轻一代搭建连接物理空间与动态在线世界的桥梁。" data-intro-en="A digital-first transformation of a traditional Chengdu food market: spatial computing, AR food identifiers and a culturally responsive UI bridging the physical market and the dynamic online world for a younger generation." href="project-05.html"><span class="wr-cat" data-en="UI/UX + AR" data-zh="UI/UX + AR">UI/UX + AR</span><span class="wr-name" data-en="Yulin Market App" data-zh="玉林综合市场 App">玉林综合市场 App</span><span class="wr-form" data-en="Figma + Spline" data-zh="Figma + Spline">Figma + Spline</span><span class="wr-year">2024</span></a>
 <a data-hl="#eef27a" class="works-row" data-img="assets/style1.jpg" data-intro-zh="一组艺术与平面海报作品，围绕视觉风格、字体与构图的系列尝试，可一张张翻看。" data-intro-en="A collection of art and graphic posters — experiments in visual style, typography and composition, viewable one by one." href="project-posters.html"><span class="wr-cat" data-en="Graphic Design" data-zh="平面设计">平面设计</span><span class="wr-name" data-en="Graphic Design Style Collection" data-zh="平面设计风格汇总展示">平面设计风格汇总展示</span><span class="wr-form" data-en="—" data-zh="—">—</span><span class="wr-year">—</span></a>
                 </div>
             </section>
@@ -1106,8 +1103,8 @@
 
 
     <!-- ICP 备案号（工信部要求，勿删） -->
-    <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+    <footer style="position:fixed;left:0;right:0;bottom:0;z-index:40;text-align:center;padding:.5rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 
     <!-- 介绍文字悬停乱码解码效果（参考 Pinty 标题动效） -->
@@ -1287,8 +1284,8 @@
             }
             setTimeout(syncLangButtons, 40);
         }
-        btnZh.addEventListener('click', function () { setLang(true); });
-        btnEn.addEventListener('click', function () { setLang(false); });
+        btnZh && btnZh.addEventListener('click', function () { setLang(true); });
+        btnEn && btnEn.addEventListener('click', function () { setLang(false); });
         if (checkbox) checkbox.addEventListener('change', function () { setTimeout(syncLangButtons, 40); });
         setTimeout(syncLangButtons, 80);
 
@@ -1334,9 +1331,9 @@
         var palette = ['#111111', '#b5b5b5'];
         var hoverPalette = ['#ff2e63', '#0091ff', '#ff8c00', '#7b5cff', '#00a878'];
         var kinds = ['circle', 'triangle', 'pentagon', 'flower'];
-        var MAX = 58;
+        var MAX = 90;
 
-        function targetCount() { return W < 640 ? 25 : (W < 1000 ? 34 : 44); }
+        function targetCount() { var r = baseRadius() + 8; return Math.max(14, Math.min(80, Math.round((W * H * 0.4) / (Math.PI * r * r * 0.72)))); }
         function baseRadius() { return W < 640 ? 24 : (W < 1000 ? 33 : 42); }
         var lastBase = null;
         function resize() {
@@ -1351,7 +1348,7 @@
                     b.sleep = false; b.sleepTimer = 0;
                 });
             }
-            lastBase = base;
+            lastBase = base; if (bodies.length > targetCount()) bodies.length = targetCount();
             bodies.forEach(function (b) {
                 b.x = Math.max(b.r, Math.min(W - b.r, b.x));
                 b.y = Math.min(H - b.r, b.y);
@@ -1531,7 +1528,7 @@
             spawnTimer -= dt;
             if (!exiting && bodies.length < targetCount() && spawnTimer <= 0) {
                 spawn();
-                spawnTimer = 0.09;
+                spawnTimer = bodies.length < targetCount() * 0.6 ? 0.02 : 0.06;
             }
             step(dt);
             if (exiting) bodies = bodies.filter(function (b) { return b.y - b.r < H + 60; });
@@ -1683,11 +1680,12 @@
         .works-row[data-hl="#002fa7"].active .wr-cat, .works-row[data-hl="#002fa7"].active .wr-form, .works-row[data-hl="#002fa7"].active .wr-year { color: #fff; }
 
         /* 简历行悬停：宽窄屏一致，只显示左上两行名字 + 右上 PORTFOLIO，不显示信息面板 */
-        .resume-info { position: relative; padding-top: .4rem; }
+        .resume-info { position: fixed; top: .6rem; left: 2rem; right: 2rem; z-index: 50; padding-top: 0; pointer-events: none; }
         .resume-info .ri-name, .resume-info .ri-intro, .resume-info .ri-grid { display: none !important; }
         .ri-name-narrow { display: block; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
-        .ri-portfolio-narrow { display: block; position: absolute; right: 0; top: .4rem; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
-        .works-sub { padding-left: 2.2rem; font-size: .92rem; background: #fff; }
+        .ri-portfolio-narrow { display: block; position: absolute; right: 0; top: 0; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; }
+        .ri-copyright { display: block; position: absolute; left: 50%; transform: translateX(-50%); top: 0; font-size: 1.5rem; font-weight: 500; line-height: 1.35; letter-spacing: -.01em; white-space: nowrap; }
+        .works-sub { position: relative; padding-left: 2.2rem; font-size: .92rem; background: #f0f0f0; margin-left: 2.2rem; }
         @media (max-width: 768px) {
             .works-top { grid-template-columns: 1fr; gap: 1.2rem; padding-top: 1rem; }
             .works-intro { justify-self: start; max-width: none; order: 2; }
@@ -1697,6 +1695,7 @@
             .works-row .wr-form { grid-column: 1; font-size: .82rem; }
             .works-row .wr-year { grid-row: 1; grid-column: 2; }
         }
+            .works-sub::before { content: "↵"; position: absolute; left: -1.8rem; top: 50%; transform: translateY(-50%) scaleX(-1); color: #888; }
     </style>
     <script>
     (function () {
@@ -1712,26 +1711,30 @@
         // [left%, top px, 图片宽 px] —— 每行一个位置，右上为主、左右高低错落
         var spots = [
             // [left%, top px, 图片宽, 简介位置: lt左上 lb左下 rt右上 rb右下]
-            [50, 0, 300, 'lt'], [46, 0, 340, 'lt'], [4, 30, 300, 'rt'], [30, 6, 370, 'rb'], [58, 44, 320, 'lb'],
-            [12, 0, 290, 'rb'], [40, 36, 350, 'lt'], [62, 10, 330, 'lb'], [0, 48, 380, 'rt'],
-            [24, 18, 310, 'lt'], [52, 2, 345, 'rb'], [8, 40, 360, 'lb'], [36, 8, 305, 'rt'], [56, 28, 335, 'lt']
+            [50, 0, 300, 'lt'], [34, -10, 260, 'lt'], [4, 30, 300, 'rt'], [30, 6, 370, 'rb'], [58, 44, 320, 'lb'],
+            [12, 0, 290, 'rb'], [40, -30, 168, 'lt'], [62, 10, 330, 'lb'], [0, 48, 380, 'rt'],
+            [24, -20, 217, 'lt'], [52, 2, 345, 'rb'], [8, 20, 400, 'lb'], [36, 8, 305, 'rt'], [56, 28, 335, 'lt']
         ];
         function place(row) {
-            if (!group || window.innerWidth <= 768) return;
+            if (!group) return;
+
+            group.style.position = 'absolute'; group.style.bottom = 'auto';
             var i = rows.indexOf(row);
             var sp = spots[i % spots.length];
             group.style.left = 'min(' + sp[0] + '%, calc(100% - 680px))';
-            group.style.top = sp[1] + 'px';
-            img.style.width = sp[2] + 'px';
+            var up = (subs && !subs.hidden && (i === 3 || i === 4 || i === 8 || i === 11 || i === 10)) ? 55 : 0;
+            group.style.top = (sp[1] + 72 - up) + 'px';
+            img.style.width = ((subs && !subs.hidden && i === 1) ? 190 : sp[2]) + 'px';
             var corner = sp[3] || 'lt';
             group.style.flexDirection = (corner[0] === 'r') ? 'row-reverse' : 'row';
             group.style.alignItems = (corner[1] === 'b') ? 'flex-end' : 'flex-start';
         }
 
         var resumeInfo = document.getElementById('resume-info');
+        if (resumeInfo) document.body.appendChild(resumeInfo);
         function toggleResume(row) {
             var isResume = row && row.getAttribute('data-resume');
-            if (resumeInfo) resumeInfo.hidden = !isResume;
+            if (resumeInfo) { resumeInfo.hidden = false; var tb=document.querySelector('.works-table .works-row'); var bt=tb? (window.innerHeight-tb.getBoundingClientRect().top+18)+'px':'52vh'; resumeInfo.querySelectorAll('.ri-contact-l,.ri-contact-r').forEach(function(e){e.hidden=!isResume;e.style.bottom=bt;}); }
             if (group) group.style.display = isResume ? 'none' : '';
         }
         function show(row) {
@@ -1742,7 +1745,7 @@
             rows.forEach(function (r) { r.classList.toggle('active', r === row); });
             var name = row.querySelector('.wr-name');
             nameEl.textContent = name ? (name.getAttribute('data-' + lang()) || name.textContent) : '';
-            textEl.textContent = row.getAttribute('data-intro-' + lang()) || '';
+            textEl.innerHTML = row.getAttribute('data-intro-' + lang()) || '';
             var src = row.getAttribute('data-img');
             if (src) {
                 if (!img.getAttribute('src') || img.getAttribute('src').indexOf(src) === -1) {
@@ -1771,7 +1774,7 @@
         });
         var checkbox = document.getElementById('lang-checkbox');
         if (checkbox) checkbox.addEventListener('change', function () { setTimeout(function () { show(current); }, 60); });
-        show(rows[0]);
+        show(rows[0]); window.addEventListener('resize', function(){ show(current); });
     })();
     </script>
 
@@ -1804,4 +1807,70 @@
     })();
     </script>
 
+<style>
+@media (max-width: 768px) { .works-intro-text { display: none !important; } }
+</style>
+<style>
+@media (max-width: 768px) {
+ .resume-info { left: 1rem; right: 1rem; }
+ .ri-name-narrow, .ri-portfolio-narrow, .ri-copyright { font-size: .95rem; }
+}
+</style>
+<style>
+@media (max-width: 1100px) { .works-intro { display: none !important; } }
+@media (max-width: 640px) { .works-group, .works-intro { display: none !important; } }
+</style>
+<style>
+@media (min-width: 641px) and (max-width: 1100px) {
+ .works-group { z-index: 60 !important; pointer-events: none; }
+ .works-cover img { max-width: none !important; max-height: 32vh !important; }
+}
+</style>
+<style>
+@media (max-width: 1100px) { .works-group { display: none !important; } }
+</style>
+<style>
+.works-group { gap: .8rem !important; }
+</style>
+<style>
+.ri-contact-l { position: fixed; left: 2rem; bottom: 52vh; font-size: 1.5rem; font-weight: 500; }
+.ri-contact-r { position: fixed; right: 2rem; bottom: 52vh; font-size: 1.5rem; font-weight: 500; text-align: right; line-height: 1.35; }
+@media (max-width: 768px) { .ri-contact-l,.ri-contact-r { font-size: .95rem; left: 1rem; right: 1rem; } .ri-contact-r { left: auto; } }
+</style>
+<style>
+.resume-info { left: 2.5rem !important; right: 2.5rem !important; }
+.ri-contact-l { left: 2.5rem !important; }
+.ri-contact-r { right: 2.5rem !important; }
+@media (max-width: 768px) { .resume-info { left: 1rem !important; right: 1rem !important; } .ri-contact-l { left: 1rem !important; } .ri-contact-r { right: 1rem !important; } }
+</style>
+<style>
+html, body { overflow: hidden !important; height: 100dvh; }
+.works { height: calc(100dvh - 2.8rem) !important; display: flex; flex-direction: column; }
+.works-table { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.works-row { flex: 0 1 auto; }
+</style>
+<style>.ri-contact-l,.ri-contact-r{line-height:1.15!important}</style>
+<style>
+.cover-head { position:absolute; top:.6rem; left:2.5rem; right:2.5rem; z-index:5; display:flex; justify-content:space-between; font-size:1.5rem; font-weight:500; line-height:1.35; pointer-events:none; }
+.ch-copy { position:absolute; left:50%; transform:translateX(-50%); }
+@media (max-width:768px){.cover-head{left:1rem;right:1rem;font-size:.95rem}}
+</style>
+<style>
+.cover-stage { justify-content: flex-start !important; padding-top: 14vh !important; }
+.cover-hello, .cover-intro { font-size: 1.5rem !important; font-weight: 400 !important; }
+.cover-intro { width: min(620px, 88vw) !important; margin-top: .4rem !important; line-height: 1.5 !important; }
+.cover-actions { margin-top: 1.6rem !important; }
+@media (max-width:768px){.cover-intro{font-size:.95rem!important}}
+</style>
+<style>.cover-intro{text-align:justify!important;text-justify:inter-ideograph}</style>
+<style>.cover-intro{text-align:center!important}.cover-hello,.cover-intro{font-weight:300!important}</style>
+<style>
+#cover-enter { border:0!important; background:transparent!important; color:#111!important; position:relative; z-index:0; overflow:visible; }
+#cover-enter::before { content:""; position:absolute; left:26px; right:24px; top:34%; bottom:30%; background:#d9d9d9; z-index:-1; opacity:0; transform:translate(3px,2px); }
+#cover-enter:hover::before { opacity:1; }
+</style>
+<style>@media(max-width:768px){#cover-enter{font-size:.92rem!important;padding:0 22px!important}}</style>
+<style>.chat-fab{display:none!important}</style>
+<style>@media(max-width:1100px){html,body{overflow-y:auto!important}}</style>
+<style>@media(max-width:1100px){html,body{height:auto!important;overflow-y:auto!important}.works{height:auto!important;min-height:calc(100dvh - 2.8rem)}}</style>
 </body>

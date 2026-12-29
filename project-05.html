@@ -49,7 +49,7 @@
         /* 标签与按钮同行排版 */
         .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
         .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
-        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #111; padding-bottom: 2px; }
+        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #cccccc; padding-bottom: 2px; }
         .header-tags-actions .link-group { margin-bottom: 0; }
 
         /* Meta Data Grid */
@@ -60,7 +60,7 @@
         .meta-value { font-size: 1rem; font-weight: bold; }
 
         /* Section Layout */
-        .detail-text-section { margin-bottom: 4rem; border-bottom: 1px solid #111; padding-bottom: 4rem; }
+        .detail-text-section { margin-bottom: 4rem; border-bottom: 1px solid #cccccc; padding-bottom: 4rem; }
         .section-heading { font-size: 1.5rem; font-weight: 400; text-transform: uppercase; margin-bottom: 1.5rem; }
         .section-content { display: flex; flex-direction: column; }
         .editorial-text { font-size: 1.1rem; color: #333; line-height: 1.5; column-count: 1; }
@@ -85,7 +85,7 @@
 
         /* Gallery/Grid */
         .narrative-gallery { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 4rem; }
-        .gallery-text { font-size: 1.2rem; font-weight: bold; text-transform: uppercase; color: #111; margin-top: 2rem; margin-bottom: 0.5rem; border-bottom: 1px solid #111; padding-bottom: 0.5rem; }
+        .gallery-text { font-size: 1.2rem; font-weight: bold; text-transform: uppercase; color: #111; margin-top: 2rem; margin-bottom: 0.5rem; border-bottom: 1px solid #cccccc; padding-bottom: 0.5rem; }
         .gallery-text.no-border-bottom { border-bottom: none; padding-bottom: 0; }
         .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-bottom: 2rem; }
         .gallery-item { width: 100%; display: flex; align-items: center; justify-content: center; }
@@ -140,11 +140,11 @@
 
         @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #111; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #cccccc; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
             .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
             .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
             .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
-            .meta-item { border-bottom: 1px solid #111; padding: 1rem 0; }
+            .meta-item { border-bottom: 1px solid #cccccc; padding: 1rem 0; }
             .side-by-side-row, .side-by-side-row.ratio-3-7 { grid-template-columns: 1fr; gap: 1.5rem; }
             .side-by-side-row .image-block.sub-grid { grid-template-columns: 1fr; } 
             .gallery-grid { grid-template-columns: 1fr; }
@@ -194,12 +194,8 @@
             <div class="hero-br"><div><span data-en="Figma, Adobe Illustrator, Spline" data-zh="Figma, Adobe Illustrator, Spline">Figma, Adobe Illustrator, Spline</span></div><div>2024</div></div>
         </section>
         <main class="main-content">
+            <section class="video-wrapper"><video src="assets/yulin-video.mp4" poster="assets/yulin-poster.jpg" controls playsinline preload="metadata" style="width:100%;display:block;background:#000;border:1px solid #cccccc;box-sizing:border-box;"></video></section>
 
-            <section class="video-wrapper">
-                <div class="video-container">
-                    <iframe src="https://www.youtube.com/embed/htHzM4u4O18" frameborder="0" allowfullscreen></iframe>
-                </div>
-            </section>
 
             <section class="detail-text-section" style="border-bottom: none; padding-bottom: 0;">
                 <div class="section-heading" data-en="Concept & Vision" data-zh="概念与愿景">Concept & Vision</div>
@@ -215,21 +211,23 @@
             <section class="detail-text-section" style="border-bottom: none; padding-bottom: 0;">
                 <div class="section-heading" data-en="Interaction Mechanics" data-zh="交互机制">Interaction Mechanics</div>
                 <div class="section-content">
-                    <div class="side-by-side-row" style="margin-bottom: 4rem;">
+                    <div class="side-by-side-row" style="margin-bottom: 1rem; align-items: start;">
+                        <div>
                         <div class="text-block">
                             <p data-en="<strong>Online + Offline Synergy:</strong> The core mechanic bridges the visual, dynamic online world with the static, physical geography of the shop." data-zh="<strong>线上线下协同：</strong>核心机制将视觉化、动态的在线世界与店铺静态的物理地理环境连接起来。"><strong>Online + Offline Synergy:</strong> The core mechanic bridges the visual, dynamic online world with the static, physical geography of the shop.</p>
                         </div>
-                        <div class="image-block"><img src="assets/30.png" loading="lazy"></div>
-                    </div>
-
-                    <div class="side-by-side-row">
+                            <img src="assets/yulin-tree-zh.svg" loading="lazy" style="width:100%;display:block;margin-top:1rem;">
+                        </div>
+                        <div>
                         <div class="text-block">
                             <p data-en="<strong>Cultural UI Design:</strong> The interface design itself acts as a cultural mechanic, featuring a custom font system (&quot;Afronaut Regular&quot; and Chinese Gothic) that scales dynamically according to local dialectal features." data-zh="<strong>文化响应式 UI 设计：</strong>界面设计本身就是一种文化机制，其定制的字体系统（“Afronaut Regular”和中文字体黑体）能够根据当地方言的特征进行动态缩放。"><strong>Cultural UI Design:</strong> The interface design itself acts as a cultural mechanic, featuring a custom font system ("Afronaut Regular" and Chinese Gothic) that scales dynamically according to local dialectal features.</p>
                         </div>
-                        <div class="image-block"><img src="assets/31.png" loading="lazy"></div>
+                            <img src="assets/yulin-wave.png" loading="lazy" style="width:100%;display:block;margin-top:1rem;">
+                        </div>
                     </div>
-                    <div class="inline-image-wrap full" style="margin-bottom: 4rem;"><img src="assets/37.png" loading="lazy"></div>
 
+
+                    <div class="inline-image-wrap full" style="margin-bottom: 2rem;"><img src="assets/37.png" loading="lazy"></div>
                     <div class="side-by-side-row ratio-3-7">
                         <div class="text-block">
                             <p data-en="<strong>Interactive Navigation:</strong> Users navigate the physical space through an Interactive Map built with 3D models, providing stall guidance, event alerts, and direct in-app shopping." data-zh="<strong>交互式导航：</strong>用户通过 3D 模型构建的交互式地图在物理空间中导航，提供摊位指引、活动提醒以及应用内直接购物功能。"><strong>Interactive Navigation:</strong> Users navigate the physical space through an Interactive Map built with 3D models, providing stall guidance, event alerts, and direct in-app shopping.</p>
@@ -239,7 +237,7 @@
                 </div>
             </section>
 
-            <div style="border-bottom: 1px solid #111; margin-bottom: 4rem;"></div>
+            <div style="border-bottom: 1px solid #cccccc; margin-bottom: 4rem;"></div>
 
             <section class="detail-text-section" style="border-bottom: none; padding-bottom: 0;">
                 <div class="section-heading" data-en="Execution & Integration" data-zh="执行与整合">Execution & Integration</div>
@@ -247,7 +245,7 @@
                     <div class="editorial-text">
                         <p data-en="<strong>General Content:</strong> Including daily activities, digital recipes, and real-time navigation components." data-zh="<strong>常规内容：</strong>包括日常活动、数字食谱以及实时导航组件。"><strong>General Content:</strong> Including daily activities, digital recipes, and real-time navigation components.</p>
                     </div>
-                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/39.mp4" loop muted playsinline loading="lazy" preload="none"></video></div>
+                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/39.mp4" loop muted autoplay playsinline preload="auto" style="border:1px solid #cccccc;box-sizing:border-box;"></video></div>
 
                     <div class="side-by-side-row ratio-3-7" style="margin-bottom: 4rem;">
                         <div class="text-block">
@@ -259,12 +257,12 @@
                         </div>
                     </div>
 
-                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/38.mp4" loop muted playsinline loading="lazy" preload="none"></video></div>
+                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/38.mp4" loop muted autoplay playsinline preload="auto" style="border:1px solid #cccccc;box-sizing:border-box;"></video></div>
 
                     <div class="editorial-text">
                         <p data-en="<strong>The AR Food Identifier:</strong> Pointing smartphone cameras at raw goods to overlay digital data cards with origin details, safety certifications, and storage tips." data-zh="<strong>AR 食材识别器：</strong>将智能手机摄像头对准生鲜食材，即可在屏幕上叠加数字数据卡，显示产地详情、安全认证以及储存建议。"><strong>The AR Food Identifier:</strong> Pointing smartphone cameras at raw goods to overlay digital data cards with origin details, safety certifications, and storage tips.</p>
                     </div>
-                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/40.mp4" loop muted playsinline loading="lazy" preload="none"></video></div>
+                    <div class="inline-image-wrap seventy" style="margin-bottom: 4rem;"><video src="assets/40.mp4" loop muted autoplay playsinline preload="auto" style="border:1px solid #cccccc;box-sizing:border-box;"></video></div>
 
                     <div class="editorial-text">
                         <p data-en="<strong>Redefining User Flow:</strong> Successfully managing the market's dynamic flow by catering to both elderly residents and young &quot;city-walkers,&quot; enhancing operational efficiency and community participation." data-zh="<strong>重新定义用户动线：</strong>通过同时满足老年居民和年轻“城市漫游者 (city-walkers)”的需求，成功管理了市场的动态人流，从而提高了运营效率和社区参与度。"><strong>Redefining User Flow:</strong> Successfully managing the market's dynamic flow by catering to both elderly residents and young "city-walkers," enhancing operational efficiency and community participation.</p>
@@ -273,7 +271,7 @@
                 </div>
             </section>
 
-            <div style="border-bottom: 1px solid #111; margin-bottom: 4rem;"></div>
+            <div style="border-bottom: 1px solid #cccccc; margin-bottom: 4rem;"></div>
 
             <section class="narrative-gallery" style="margin-bottom: 0;">
                 <div class="gallery-text no-border-bottom" data-en="Offline Visual Design" data-zh="线下视觉设计展示">Offline Visual Design</div>
@@ -328,7 +326,7 @@
         var io = new IntersectionObserver(function (entries) {
             entries.forEach(function (e) {
                 var v = e.target;
-                if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+                if (e.isIntersecting) { var p = v.hasAttribute("autoplay") ? v.play() : null; if (p && p.catch) p.catch(function(){}); }
                 else { v.pause(); }
             });
         }, { rootMargin: '250px 0px', threshold: 0.01 });
@@ -339,7 +337,7 @@
 
     <!-- ICP 备案号（工信部要求，勿删） -->
     <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 <style>.main-content{margin-left:0;width:100%}
     /* ===== 顶部信息排版（与平面设计风格汇总展示页一致）+ 正文小一档 ===== */
@@ -476,5 +474,62 @@
     onScroll();
 })();
 </script>
+<style>
+/* 仿五块石：正文/小标题统一 12px #888 行高1.65，标题加粗 */
+.main-content p, .main-content li, .editorial-text, .editorial-text p,
+.text-block p, .gallery-text p, .section-content p {
+    font-size: 12px; line-height: 1.65; color: #888888; margin-bottom: .9rem; }
+.main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+    font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888;
+    letter-spacing: .02em; text-transform: none; margin: 1.8rem 0 .7rem; }
+.main-content figcaption, .main-content .caption, .proto-cap,
+.media-cap, .media-label, .deck-label {
+    font-size: 12px; line-height: 1.65; color: #888888; }
+.deck-label { border-top: none; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text, .main-content .editorial-text,
+.main-content .section-content, .main-content .detail-text-section {
+    font-size: 12px; line-height: 1.65; color: #888888; border-left: none; padding-left: 0; }
+.main-content .text-block strong, .main-content .gallery-text strong { font-weight: 700; color: #888888; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text { border-left: 3px solid #cccccc !important; padding-left: 1rem !important; }
+</style>
+<style>
+.detail-text-section { align-items: start; }
+.detail-text-section > .section-heading { margin-top: 0 !important; }
+</style>
+<style>
+.gallery-text { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.detail-text-section { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { gap: .6rem !important; }
+.narrative-gallery .section-heading { margin: 0 !important; }
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.main-content { width: 72% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+.main-content * { min-width: 0; }
+.main-content img, .main-content video { max-width: 100%; }
+@media (max-width: 768px) { .main-content { width: 100% !important; } }
+</style>
+<style>
+.text-block, .text-block p, .gallery-text, .editorial-text, .editorial-text p { font-size: 12px !important; color: #888888 !important; line-height: 1.65 !important; }
+.text-block strong, .editorial-text strong { color: #888888 !important; }
+</style>
+<style>
+.video-container { border-color: #cccccc; }
+.video-container iframe { width: 100% !important; height: 100% !important; max-width: none !important; }
+</style>
+<style>
+.video-wrapper { width: 72%; margin-left: auto; margin-right: auto; }
+</style>
 </body>
 </html>

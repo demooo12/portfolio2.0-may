@@ -56,7 +56,7 @@
         /* 标签与按钮同行排版 */
         .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
         .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
-        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #111; padding-bottom: 2px; }
+        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #cccccc; padding-bottom: 2px; }
         .header-tags-actions .link-group { margin-bottom: 0; }
 
         /* Meta Data Grid */
@@ -140,11 +140,11 @@
         .media-cap { font-family: monospace; font-size: 0.78rem; color: #999; margin: -0.9rem 0 2.2rem; letter-spacing: .03em; }
         @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #111; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #cccccc; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
             .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
             .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
             .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
-            .meta-item { border-bottom: 1px solid #111; padding: 1rem 0; }
+            .meta-item { border-bottom: 1px solid #cccccc; padding: 1rem 0; }
             .meta-item:nth-child(even) { border-right: none; padding-left: 1rem; }
             
             /* 手机端 PDF 高度自适应缩减 */
@@ -180,14 +180,14 @@
             <div data-en="LOCAL INTERACTIVE DATA-VIZ" data-zh="本地交互数据可视化">本地交互数据可视化</div><div class="ht-role" data-en="Design + Development" data-zh="设计与开发">设计与开发</div>
         </div>
         <div class="head-info">
-            <h1 data-en="Proof of Living" data-zh="生活的证明">生活的证明</h1><p class="head-tools" data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</p><p class="head-year">2025</p>
+            <h1 data-en="Proof of Living" data-zh="Proof of Living 生活的证明">Proof of Living 生活的证明</h1><p class="head-tools" data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</p><p class="head-year">2025</p>
             
         </div>
     </div>
 
         
         <section class="work-hero">
-            <h2 data-en="Proof of Living" data-zh="生活的证明">生活的证明</h2>
+            <h2 data-en="Proof of Living" data-zh="Proof of Living 生活的证明">Proof of Living 生活的证明</h2>
             <div class="hero-bl"><div class="ht-main" data-en="Solo Project" data-zh="个人项目">个人项目</div>
             <div data-en="LOCAL INTERACTIVE DATA-VIZ" data-zh="本地交互数据可视化">本地交互数据可视化</div><div class="ht-role" data-en="Design + Development" data-zh="设计与开发">设计与开发</div></div>
             <div class="hero-br"><div><span data-en="Node.js · Unity 3D" data-zh="Node.js · Unity 3D">Node.js · Unity 3D</span></div><div>2025</div></div>
@@ -203,9 +203,6 @@
 
             <section class="proj-media">
                 <video src="assets/proof.mp4" poster="assets/proof-cover.jpg" controls playsinline preload="metadata"></video>
-                <p class="media-cap" data-en="Installation — receipt-bags falling into a glass box, scaled by cost" data-zh="装置演示 · 收据塑料袋按金额落入玻璃盒">装置演示 · 收据塑料袋按金额落入玻璃盒</p>
-                <img src="assets/proof-sketch.jpg" alt="Ideation sketch" loading="lazy">
-                <p class="media-cap" data-en="Ideation — scene, bags &amp; interaction flow" data-zh="构思草图 · 场景、袋子与交互流程">构思草图 · 场景、袋子与交互流程</p>
             </section>
 
         </main>
@@ -270,7 +267,7 @@
 
     <!-- ICP 备案号（工信部要求，勿删） -->
     <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 <style>.main-content{margin-left:0;width:100%}
     /* ===== 顶部信息排版（与平面设计风格汇总展示页一致）+ 正文小一档 ===== */
@@ -407,5 +404,55 @@
     onScroll();
 })();
 </script>
+<style>
+/* 仿五块石：正文/小标题统一 12px #888 行高1.65，标题加粗 */
+.main-content p, .main-content li, .editorial-text, .editorial-text p,
+.text-block p, .gallery-text p, .section-content p {
+    font-size: 12px; line-height: 1.65; color: #888888; margin-bottom: .9rem; }
+.main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+    font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888;
+    letter-spacing: .02em; text-transform: none; margin: 1.8rem 0 .7rem; }
+.main-content figcaption, .main-content .caption, .proto-cap,
+.media-cap, .media-label, .deck-label {
+    font-size: 12px; line-height: 1.65; color: #888888; }
+.deck-label { border-top: none; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text, .main-content .editorial-text,
+.main-content .section-content, .main-content .detail-text-section {
+    font-size: 12px; line-height: 1.65; color: #888888; border-left: none; padding-left: 0; }
+.main-content .text-block strong, .main-content .gallery-text strong { font-weight: 700; color: #888888; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text { border-left: 3px solid #cccccc !important; padding-left: 1rem !important; }
+</style>
+<style>
+.detail-text-section { align-items: start; }
+.detail-text-section > .section-heading { margin-top: 0 !important; }
+</style>
+<style>
+.gallery-text { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.detail-text-section { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.main-content { width: 72% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+.main-content * { min-width: 0; }
+.main-content img, .main-content video { max-width: 100%; }
+@media (max-width: 768px) { .main-content { width: 100% !important; } }
+</style>
+<style>
+.narrative-gallery { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { gap: .6rem !important; }
+.narrative-gallery .section-heading { margin: 0 !important; }
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.text-block, .text-block p, .gallery-text, .editorial-text, .editorial-text p { font-size: 12px !important; color: #888888 !important; line-height: 1.65 !important; }
+.text-block strong, .editorial-text strong { color: #888888 !important; }
+</style>
 </body>
 </html>

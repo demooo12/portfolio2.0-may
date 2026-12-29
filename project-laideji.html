@@ -43,7 +43,7 @@
 
         .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
         .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
-        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #111; padding-bottom: 2px; }
+        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #cccccc; padding-bottom: 2px; }
         .pill-live {
             font-family: monospace; font-size: 0.72rem; text-transform: uppercase; letter-spacing: .04em;
             color: #d6304a; border: 1px solid #d6304a; border-radius: 999px; padding: 4px 10px;
@@ -85,11 +85,11 @@
 
         @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #111; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #cccccc; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
             .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
             .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
             .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
-            .meta-item { border-bottom: 1px solid #111; padding: 1rem 0; }
+            .meta-item { border-bottom: 1px solid #cccccc; padding: 1rem 0; }
             .meta-item:nth-child(even) { border-right: none; padding-left: 1rem; }
             .lang-toggle-container { flex-direction: row; margin-bottom: 0; gap: 5px; }
             .switch { width: 44px; height: 26px; }
@@ -120,14 +120,14 @@
             <div data-en="AI-NATIVE PRODUCT" data-zh="AI 原生产品">AI 原生产品</div><div data-en="0 → 1" data-zh="从 0 到 1">从 0 到 1</div><div class="ht-role" data-en="Product · Design · Visual" data-zh="产品 · 设计 · 视觉">产品 · 设计 · 视觉</div>
         </div>
         <div class="head-info">
-            <h1 data-en="GATEready" data-zh="来得及！">来得及！</h1><p class="head-tools" data-en="Claude Code · RED Cowork" data-zh="Claude Code · RED Cowork">Claude Code · RED Cowork</p><p class="head-year">2026</p>
+            <h1 data-en="GATEready" data-zh="来得及！GATEready">来得及！GATEready</h1><p class="head-tools" data-en="Claude Code · RED Cowork" data-zh="Claude Code · RED Cowork">Claude Code · RED Cowork</p><p class="head-year">2026</p>
             
         </div>
     </div>
 
         
         <section class="work-hero">
-            <h2 data-en="GATEready" data-zh="来得及！">来得及！</h2>
+            <h2 data-en="GATEready" data-zh="来得及！GATEready">来得及！GATEready</h2>
             <div class="hero-bl"><div class="ht-main" data-en="Solo Project" data-zh="个人项目">个人项目</div>
             <div data-en="AI-NATIVE PRODUCT" data-zh="AI 原生产品">AI 原生产品</div><div data-en="0 → 1" data-zh="从 0 到 1">从 0 到 1</div><div class="ht-role" data-en="Product · Design · Visual" data-zh="产品 · 设计 · 视觉">产品 · 设计 · 视觉</div></div>
             <div class="hero-br"><div><span data-en="Claude Code · RED Cowork" data-zh="Claude Code · RED Cowork">Claude Code · RED Cowork</span></div><div>2026</div></div>
@@ -142,8 +142,12 @@
                 </div>
             </section>
 
+                <div class="video-only">
+                    <video src="demo/video/video.mp4" poster="assets/laideji-cover.jpg" controls playsinline preload="metadata"></video>
+                </div>
+
                         <section class="proj-media">
-                <div class="deck-label" data-en="Try the prototype — old vs new visual" data-zh="点击体验原型 · 新旧视觉对比">点击体验原型 · 新旧视觉对比</div>
+                <div class="deck-label proto-label" data-en="Try the prototype — old vs new visual" data-zh="点击体验原型 · 新旧视觉对比">点击体验原型 · 新旧视觉对比</div>
                 <div class="proto-compare">
                     <figure class="proto-col">
                         <figcaption class="proto-cap" data-en="Old visual" data-zh="旧版视觉">旧版视觉</figcaption>
@@ -158,23 +162,23 @@
                         </div>
                     </figure>
                 </div>
-                <p class="media-cap" data-en="Interactive prototype — the RED &quot;GATEready&quot; mini-app, old vs new visual, both playable here" data-zh="可交互原型 · 小红书「来得及！」小程序，新旧视觉可直接在这里体验">可交互原型 · 小红书「来得及！」小程序，新旧视觉可直接在这里体验</p>
 
-                <div class="deck-label" data-en="Demo video" data-zh="演示视频">演示视频</div>
-                <video src="demo/video/video.mp4" poster="assets/laideji-cover.jpg" controls playsinline preload="metadata"></video>
-                <p class="media-cap" data-en="Product demo — pick a situation, say one sentence, get a verdict + route" data-zh="产品演示 · 先选处境，说一句话，得到判断 + 路线">产品演示 · 先选处境，说一句话，得到判断 + 路线</p>
 
-                <div class="deck-label" data-en="Full product deck" data-zh="完整产品说明">完整产品说明</div>
-                <img src="assets/laideji-p1.jpg" alt="来得及 产品说明 第1页" loading="lazy">
-                <img src="assets/laideji-p2.jpg" alt="来得及 产品说明 第2页" loading="lazy">
-                <img src="assets/laideji-p3.jpg" alt="来得及 产品说明 第3页" loading="lazy">
-                <img src="assets/laideji-p4.jpg" alt="来得及 产品说明 第4页" loading="lazy">
-                <img src="assets/laideji-p5.jpg" alt="来得及 产品说明 第5页" loading="lazy">
-                <img src="assets/laideji-p6.jpg" alt="来得及 产品说明 第6页" loading="lazy">
-                <img src="assets/laideji-p7.jpg" alt="来得及 产品说明 第7页" loading="lazy">
-                <img src="assets/laideji-p8.jpg" alt="来得及 产品说明 第8页" loading="lazy">
-                <img src="assets/laideji-p9.jpg" alt="来得及 产品说明 第9页" loading="lazy">
-                <img src="assets/laideji-p10.jpg" alt="来得及 产品说明 第10页" loading="lazy">
+                <div class="deck-label proto-label" data-en="Full product deck" data-zh="完整产品说明幻灯片">完整产品说明幻灯片</div>
+                <div class="deck-show">
+                        <img class="deck-slide" src="assets/laideji-p2.jpg" alt="来得及 产品说明 第2页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p3.jpg" alt="来得及 产品说明 第3页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p4.jpg" alt="来得及 产品说明 第4页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p5.jpg" alt="来得及 产品说明 第5页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p6.jpg" alt="来得及 产品说明 第6页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p7.jpg" alt="来得及 产品说明 第7页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p8.jpg" alt="来得及 产品说明 第8页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p9.jpg" alt="来得及 产品说明 第9页" loading="lazy">
+                        <img class="deck-slide" src="assets/laideji-p10.jpg" alt="来得及 产品说明 第10页" loading="lazy">
+                    <button class="deck-nav deck-prev" type="button" aria-label="上一页">←</button>
+                    <button class="deck-nav deck-next" type="button" aria-label="下一页">→</button>
+                    <div class="deck-count">1 / 9</div>
+                </div>
             </section>
 
         </main>
@@ -206,24 +210,9 @@
         });
     </script>
 
-    <script>
-    (function () {
-        var vids = document.querySelectorAll('video');
-        if (!vids.length || !('IntersectionObserver' in window)) return;
-        var io = new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-                var v = e.target;
-                if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
-                else { v.pause(); }
-            });
-        }, { rootMargin: '250px 0px', threshold: 0.01 });
-        vids.forEach(function (v) { io.observe(v); });
-    })();
-    </script>
-
     <!-- ICP 备案号（工信部要求，勿删） -->
     <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 <style>.main-content{margin-left:0;width:100%}
     /* ===== 顶部信息排版（与平面设计风格汇总展示页一致）+ 正文小一档 ===== */
@@ -347,6 +336,47 @@
     @media (max-width: 1100px) { .page-head.head-show .head-info { transform: none; } }
 
     .back-circle { z-index: 9999 !important; pointer-events: auto !important; }
+
+    /* 仿五块石：正文/小标题统一 12px #888 行高1.65，标题加粗 */
+    .main-content p, .main-content li, .editorial-text, .editorial-text p,
+    .text-block p, .gallery-text p, .section-content p {
+        font-size: 12px; line-height: 1.65; color: #888888; margin-bottom: .9rem; }
+    .main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+        font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888;
+        letter-spacing: .02em; text-transform: none; margin: 1.8rem 0 .7rem; }
+    .main-content figcaption, .main-content .caption, .proto-cap,
+    .media-cap, .media-label, .deck-label {
+        font-size: 12px; line-height: 1.65; color: #888888; }
+    .main-content section { margin-bottom: 1.8rem; }
+    .deck-label { border-top: none; padding-top: 0; font-family: inherit; text-transform: none;
+        font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888; margin: 1.8rem 0 .7rem; }
+    .video-deck { display: flex; gap: 1.5rem; align-items: flex-start; }
+    .video-deck .vd-col { flex: 1 1 50%; min-width: 0; }
+    .video-deck video, .video-deck img { width: 100%; display: block; }
+    @media (max-width: 768px) { .video-deck { flex-direction: column; } .video-deck .vd-col { width: 100%; } }
+    .video-only { width: 60%; margin: 0 auto; }
+    .video-only video { width: 100%; display: block; }
+    .deck-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; align-items: start; }
+    .deck-grid img { width: 100%; display: block; }
+    @media (max-width: 768px) { .video-only { width: 100%; } .deck-grid { grid-template-columns: 1fr; } }
+    .deck-show { position: relative; width: 72%; margin: 0 auto; }
+    .deck-show .deck-slide { width: 100%; display: none; }
+    .deck-show .deck-slide.on { display: block; }
+    .deck-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px;
+        border-radius: 50%; border: 1px solid #e2e2e2; background: #fff; color: #111;
+        font-size: 1.25rem; line-height: 1; cursor: pointer; }
+    .deck-nav:hover { background: #111; color: #fff; border-color: #111; }
+    .deck-prev { left: -64px; } .deck-next { right: -64px; }
+    .deck-count { text-align: center; font-size: 12px; color: #888888; line-height: 1.65; margin-top: .6rem; }
+    @media (max-width: 900px) { .deck-show { width: 100%; } .deck-prev { left: .5rem; } .deck-next { right: .5rem; } }
+    .proto-compare { width: 72%; margin-left: auto; margin-right: auto; }
+    @media (max-width: 768px) { .proto-compare { width: 100%; } }
+    .detail-text-section, .proto-label { width: 72%; margin-left: auto; margin-right: auto; }
+    @media (max-width: 768px) { .detail-text-section, .proto-label { width: 100%; } }
+    @media (max-width: 768px) {
+        .proto-compare { align-items: center; }
+        .proto-col { width: 100%; max-width: 420px; margin: 0 auto; }
+    }
 </style>
 <script>
 (function () {
@@ -360,5 +390,51 @@
     onScroll();
 })();
 </script>
+<script>
+(function () {
+    var slides = document.querySelectorAll('.deck-show .deck-slide');
+    if (!slides.length) return;
+    var i = 0, count = document.querySelector('.deck-count');
+    function show(n) {
+        i = (n + slides.length) % slides.length;
+        slides.forEach(function (el, k) { el.classList.toggle('on', k === i); });
+        if (count) count.textContent = (i + 1) + ' / ' + slides.length;
+    }
+    document.querySelector('.deck-prev').addEventListener('click', function () { show(i - 1); });
+    document.querySelector('.deck-next').addEventListener('click', function () { show(i + 1); });
+    show(0);
+})();
+</script>
+<style>
+.main-content .text-block, .main-content .gallery-text, .main-content .editorial-text,
+.main-content .section-content, .main-content .detail-text-section {
+    font-size: 12px; line-height: 1.65; color: #888888; border-left: none; padding-left: 0; }
+.main-content .text-block strong, .main-content .gallery-text strong { font-weight: 700; color: #888888; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text { border-left: 3px solid #cccccc !important; padding-left: 1rem !important; }
+</style>
+<style>
+.detail-text-section { align-items: start; }
+.detail-text-section > .section-heading { margin-top: 0 !important; }
+</style>
+<style>
+.gallery-text { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.detail-text-section { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { gap: .6rem !important; }
+.narrative-gallery .section-heading { margin: 0 !important; }
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.text-block, .text-block p, .gallery-text, .editorial-text, .editorial-text p { font-size: 12px !important; color: #888888 !important; line-height: 1.65 !important; }
+.text-block strong, .editorial-text strong { color: #888888 !important; }
+</style>
 </body>
 </html>

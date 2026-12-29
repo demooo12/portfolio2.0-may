@@ -49,7 +49,7 @@
         /* 标签与按钮同行排版 */
         .header-tags-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; }
         .detail-team-tag { font-family: monospace; font-size: 0.9rem; text-transform: uppercase; display: flex; align-items: center; gap: 10px; color: #555; }
-        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #111; padding-bottom: 2px; }
+        .detail-team-tag .highlight { color: #111; font-weight: bold; border-bottom: 1px solid #cccccc; padding-bottom: 2px; }
         .header-tags-actions .link-group { margin-bottom: 0; }
 
         /* Meta Data Grid */
@@ -65,7 +65,7 @@
         .hero-media img { width: 100%; height: 100%; object-fit: contain; }
 
         /* Editorial Text Section */
-        .detail-text-section { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; margin-bottom: 4rem; border-bottom: 1px solid #111; padding-bottom: 4rem; }
+        .detail-text-section { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; margin-bottom: 4rem; border-bottom: 1px solid #cccccc; padding-bottom: 4rem; }
         .section-heading { font-size: 1.5rem; font-weight: 400; text-transform: uppercase; }
         
         /* 文章内容包裹器 */
@@ -86,7 +86,7 @@
 
         /* Narrative Gallery */
         .narrative-gallery { display: flex; flex-direction: column; gap: 2rem; margin-bottom: 4rem; }
-        .gallery-text { font-size: 1.2rem; font-weight: bold; text-transform: uppercase; color: #111; margin-top: 2rem; margin-bottom: 0.5rem; border-bottom: 1px solid #111; padding-bottom: 0.5rem; }
+        .gallery-text { font-size: 1.2rem; font-weight: bold; text-transform: uppercase; color: #111; margin-top: 2rem; margin-bottom: 0.5rem; border-bottom: 1px solid #cccccc; padding-bottom: 0.5rem; }
         .gallery-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
         .gallery-item { width: 100%; background-color: transparent; display: flex; align-items: center; justify-content: center; }
         .gallery-item img, .gallery-item video { width: 100%; height: auto; object-fit: contain; border: 1px solid #ddd; }
@@ -141,11 +141,11 @@
 
         @media (max-width: 768px) {
             .container { flex-direction: column; }
-            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #111; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
+            .sidebar { width: 100%; height: auto; position: relative; flex-direction: row; border-right: none; border-bottom: 1px solid #cccccc; padding: 1rem; justify-content: center; gap: 15px; align-items: center; }
             .nav-pill { writing-mode: horizontal-tb; transform: none; margin-bottom: 0; padding: 6px 12px; }
             .main-content { margin-left: 0; width: 100%; padding: 1.5rem; }
             .meta-grid { grid-template-columns: repeat(2, 1fr); border-bottom: none; }
-            .meta-item { border-bottom: 1px solid #111; padding: 1rem 0; }
+            .meta-item { border-bottom: 1px solid #cccccc; padding: 1rem 0; }
             .meta-item:nth-child(even) { border-right: none; padding-left: 1rem; }
             .detail-text-section { grid-template-columns: 1fr; gap: 1rem; }
             .editorial-text { column-count: 1; }
@@ -201,36 +201,38 @@
                 <img src="assets/15.png" alt="/imagine:salmon Hero">
             </section>
 
-            <section class="detail-text-section">
-                <div class="section-heading" data-en="Concept" data-zh="概念构思">Concept</div>
+            <section class="detail-text-section concept-sec">
+                <img class="concept-img" src="assets/01.png" alt="Concept Illustration" style="width: 100%; height: auto; display: block; border: 1px solid #ddd;" loading="lazy">
                 <div class="section-content">
+                    <div class="section-heading" data-en="Concept" data-zh="概念构思" style="margin-bottom: .8rem;">Concept</div>
                     <div class="editorial-text">
                         <p data-en="Inspired by the viral AI-generated meme depicting raw salmon sashimi—rather than live fish—swimming upstream, this project is built upon an absurd and darkly comedic Speculative Design framework. In this piece, the player's digital avatar is not a traditional humanoid, but a slice of salmon sashimi." data-zh="受网络上疯传的“三文鱼刺身（而非活鱼）逆流而上”AI 生成梗图启发，本项目构建于一个荒诞且具有黑色幽默色彩的推测设计（Speculative Design）框架之上。在这个作品中，玩家的数字虚拟形象不再是传统的人形，而是一块三文鱼刺身。">Inspired by the viral AI-generated meme depicting raw salmon sashimi—rather than live fish—swimming upstream, this project is built upon an absurd and darkly comedic Speculative Design framework. In this piece, the player's digital avatar is not a traditional humanoid, but a slice of salmon sashimi.</p>
                         
-                        <img src="assets/01.png" alt="Concept Illustration" style="width: 100%; height: auto; display: block; margin-bottom: 1.5rem; border: 1px solid #ddd;" loading="lazy">
+                        
 
                         <p data-en="This sashimi acts as a poignant metaphor for the individual's condition under the algorithmic gaze and hyper-consumerism—a piece of &quot;digital flesh&quot; plated and waiting to be selected and consumed. The project deliberately explores the aesthetics of &quot;erroneous data&quot;: the salmon is essentially an awakened cluster of erroneous AI data possessing a survival instinct. It exhibits human-like struggling dynamics while trapped in the physical shell of food. This serves not only as an absurd metaphor for Bodily Autonomy, but also as a sharp interrogation of the boundaries between subjectivity and objectification in a techno-centric society." data-zh="这块刺身是对算法凝视与过度消费主义下个体处境的深刻隐喻——一块被摆在盘中、等待被挑选和消费的“数字肉块”。本项目刻意探索了“错误数据”的美学：这块三文鱼本质上是一团觉醒并拥有求生本能的错误 AI 数据。它被困在食物的物理外壳中，却展现出类似人类挣扎的动态。这不仅是对身体自主权（Bodily Autonomy）的荒诞隐喻，更是对技术中心社会下主体性与客体化边界的尖锐质询。">This sashimi acts as a poignant metaphor for the individual's condition under the algorithmic gaze and hyper-consumerism—a piece of "digital flesh" plated and waiting to be selected and consumed. The project deliberately explores the aesthetics of "erroneous data": the salmon is essentially an awakened cluster of erroneous AI data possessing a survival instinct. It exhibits human-like struggling dynamics while trapped in the physical shell of food. This serves not only as an absurd metaphor for Bodily Autonomy, but also as a sharp interrogation of the boundaries between subjectivity and objectification in a techno-centric society.</p>
+                        
                     </div>
                 </div>
             </section>
 
-            <section class="detail-text-section">
-                <div class="section-heading" data-en="Mechanics" data-zh="核心机制">Mechanics</div>
-                <div class="section-content">
+            <section class="detail-text-section mech-swap">
+                <div class="inline-image-wrap full">
+                        <video src="assets/交互示意图.mp4" loop muted playsinline loading="lazy" preload="none"></video>
+                    </div>
+                <div class="section-content" style="max-width: 85%;">
+                    <div class="section-heading" data-en="Mechanics" data-zh="核心机制" style="margin-bottom: .8rem;">Mechanics</div>
                     <div class="editorial-text">
                         <p data-en="The game mechanics center on an asymmetrical survival experience driven by fatalism. The player controls the sashimi, dodging a pair of giant, procedurally animated chopsticks powered by pseudo-random targeting algorithms." data-zh="游戏机制围绕由宿命论驱动的非对称生存体验展开。玩家控制这块刺身，躲避一双由伪随机瞄准算法驱动、通过程序化动画生成的巨大筷子。">The game mechanics center on an asymmetrical survival experience driven by fatalism. The player controls the sashimi, dodging a pair of giant, procedurally animated chopsticks powered by pseudo-random targeting algorithms.</p>
                         
                         <p data-en="Upon losing, the game triggers a cinematic &quot;execution&quot; sequence where the chopsticks deliver the sashimi directly into a child's mouth via a calculated parabolic trajectory. This mechanic of &quot;struggling to survive only to be inevitably consumed&quot; perfectly echoes the project's absurd and predetermined nature." data-zh="一旦失败，游戏将触发一段电影般的“处决”序列：筷子通过计算好的抛物线轨迹，将刺身直接送入一个女孩的口中。这种“努力求生却注定被吞噬”的机制，完美呼应了该项目荒诞且预定的宿命色彩。">Upon losing, the game triggers a cinematic "execution" sequence where the chopsticks deliver the sashimi directly into a child's mouth via a calculated parabolic trajectory. This mechanic of "struggling to survive only to be inevitably consumed" perfectly echoes the project's absurd and predetermined nature.</p>
                     </div>
-                    <div class="inline-image-wrap full">
-                        <video src="assets/交互示意图.mp4" loop muted playsinline loading="lazy" preload="none"></video>
-                    </div>
                 </div>
             </section>
 
-            <section class="detail-text-section" style="border-bottom: none; padding-bottom: 0;">
-                <div class="section-heading" data-en="Execution & AI" data-zh="执行与 AI 融合">Execution & AI</div>
+            <section class="detail-text-section exec-center" style="border-bottom: none; padding-bottom: 0;">
                 <div class="section-content">
+                    <div class="section-heading" data-en="Execution & AI" data-zh="执行与 AI 融合" style="margin-bottom: .8rem;">Execution & AI</div>
                     <div class="editorial-text">
                         <p data-en="Technically, I utilized AI flexibly as both a programming co-pilot and an artistic medium. Beyond rapidly prototyping surreal 3D assets—which I then manually restructured to fix topology and pivot offsets for the Unity physics engine—I used Gemini to choreograph complex underlying scripts, such as the sine-wave parabolic algorithms and dynamic bone constraints for the final cinematic." data-zh="在技术层面，我灵活地将 AI 作为编程辅助工具与艺术媒介。除了快速原型化超现实的 3D 资产（随后我手动重构以修复其拓扑结构和轴心偏移，以适应 Unity 物理引擎）之外，我使用 Gemini 编写了复杂的底层脚本，例如用于最终过场动画的正弦波抛物线算法和动态骨骼约束。">Technically, I utilized AI flexibly as both a programming co-pilot and an artistic medium. Beyond rapidly prototyping surreal 3D assets—which I then manually restructured to fix topology and pivot offsets for the Unity physics engine—I used Gemini to choreograph complex underlying scripts, such as the sine-wave parabolic algorithms and dynamic bone constraints for the final cinematic.</p>
                         
@@ -239,8 +241,8 @@
                 </div>
             </section>
 
-            <section class="narrative-gallery" style="margin-top: 4rem;">
-                <div class="section-heading" style="margin-bottom: 1rem;" data-en="Process & Gallery" data-zh="创作过程与画廊">Process & Gallery</div>
+            <section class="narrative-gallery" style="margin-top: 1rem; gap: .6rem;">
+                <div class="section-heading" style="margin: 0;" data-en="Process & Gallery" data-zh="创作过程与画廊">Process & Gallery</div>
                 
                 <div class="gallery-text" data-en="Storyboard" data-zh="故事板">Storyboard</div>
                 <div class="gallery-item full-width">
@@ -260,7 +262,7 @@
                 </div>
 
                 <div class="gallery-text" data-en="Gameplay Dynamics & Cinematics" data-zh="游戏动态与过场动画">Gameplay Dynamics & Cinematics</div>
-                <div class="gallery-grid">
+                <div class="gallery-grid dynamics-grid">
                     <div class="gallery-item"><video src="assets/16.mp4" loop muted playsinline loading="lazy" preload="none"></video></div>
                     <div class="gallery-item"><video src="assets/17.mp4" loop muted playsinline loading="lazy" preload="none"></video></div>
 
@@ -272,10 +274,10 @@
                 </div>
             </section>
 
-            <div style="border-bottom: 1px solid #111; margin-bottom: 4rem;"></div>
+            <div style="border-bottom: 1px solid #cccccc; margin-bottom: 4rem;"></div>
 
             <section class="video-wrapper">
-                <div class="video-heading" data-en="Project Video" data-zh="项目视频">Project Video</div>
+                <div class="video-heading" data-en="Project Video (VPN required)" data-zh="项目视频（需要VPN查看）">项目视频（需要VPN查看）</div>
                 <div class="video-container">
                     <iframe src="https://player.vimeo.com/video/1177660482?title=0&byline=0&portrait=0" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>
                 </div>
@@ -343,7 +345,7 @@
 
     <!-- ICP 备案号（工信部要求，勿删） -->
     <footer style="text-align:center;padding:1.9rem 1rem;background:#ffffff;color:#8a8a8a;font-size:0.72rem;letter-spacing:.04em;font-family:inherit;">
-        <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
+        copyright©2026jiayunsong｜<a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer" style="color:#8a8a8a;text-decoration:none;">蜀ICP备2026049975号</a>
     </footer>
 <style>.main-content{margin-left:0;width:100%}
     /* ===== 顶部信息排版（与平面设计风格汇总展示页一致）+ 正文小一档 ===== */
@@ -480,5 +482,87 @@
     onScroll();
 })();
 </script>
+<style>
+/* 仿五块石：正文/小标题统一 12px #888 行高1.65，标题加粗 */
+.main-content p, .main-content li, .editorial-text, .editorial-text p,
+.text-block p, .gallery-text p, .section-content p {
+    font-size: 12px; line-height: 1.65; color: #888888; margin-bottom: .9rem; }
+.main-content h2, .main-content h3, .section-heading, .sub-heading, .video-heading {
+    font-size: 12px; font-weight: 700; line-height: 1.65; color: #888888;
+    letter-spacing: .02em; text-transform: none; margin: 1.8rem 0 .7rem; }
+.main-content figcaption, .main-content .caption, .proto-cap,
+.media-cap, .media-label, .deck-label {
+    font-size: 12px; line-height: 1.65; color: #888888; }
+.deck-label { border-top: none; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text, .main-content .editorial-text,
+.main-content .section-content, .main-content .detail-text-section {
+    font-size: 12px; line-height: 1.65; color: #888888; border-left: none; padding-left: 0; }
+.main-content .text-block strong, .main-content .gallery-text strong { font-weight: 700; color: #888888; }
+</style>
+<style>
+.main-content .text-block, .main-content .gallery-text { border-left: 3px solid #cccccc !important; padding-left: 1rem !important; }
+</style>
+<style>
+.main-content { width: 72% !important; margin-left: auto !important; margin-right: auto !important; box-sizing: border-box; }
+.gallery-grid > *, .side-by-side-ratio > * { min-width: 0; }
+.main-content img, .main-content video, .main-content iframe { max-width: 100%; height: auto; }
+@media (max-width: 768px) { .main-content { width: 100% !important; } }
+</style>
+<style>
+.dynamics-grid { gap: .8rem; }
+</style>
+<style>
+.editorial-text { column-count: 1 !important; }
+</style>
+<style>
+.detail-text-section { align-items: start; }
+.detail-text-section .section-heading { margin-top: 0 !important; }
+</style>
+<style>
+.mech-swap { grid-template-columns: 1fr 2fr; }
+.mech-swap .inline-image-wrap { order: 2; margin-top: 0; align-self: start; }
+.mech-swap .section-content { order: 1; }
+</style>
+<style>
+.exec-center { grid-template-columns: 1fr; }
+.exec-center .section-content { max-width: 72%; margin: 0 auto; width: 100%; }
+</style>
+<style>
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.gallery-text { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.detail-text-section { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.video-container { border-color: #cccccc; }
+.video-container iframe { width: 100% !important; height: 100% !important; max-width: none !important; }
+</style>
+<style>
+@media (max-width: 768px) {
+  .concept-sec { grid-template-columns: 35% 1fr !important; gap: 1rem !important; }
+  .concept-img { width: 100% !important; }
+  .mech-swap .inline-image-wrap { margin-top: -1rem !important; }
+  .mech-swap { grid-template-columns: 1fr !important; }
+  .mech-swap .section-content { order: 1; max-width: 100% !important; }
+  .mech-swap .inline-image-wrap { order: 2; width: 100%; }
+}
+</style>
+<style>
+.narrative-gallery { border-bottom-color: #cccccc !important; }
+</style>
+<style>
+.narrative-gallery { gap: .6rem !important; }
+.narrative-gallery .section-heading { margin: 0 !important; }
+.narrative-gallery .gallery-text { margin-top: .4rem !important; }
+</style>
+<style>
+.text-block, .text-block p, .gallery-text, .editorial-text, .editorial-text p { font-size: 12px !important; color: #888888 !important; line-height: 1.65 !important; }
+.text-block strong, .editorial-text strong { color: #888888 !important; }
+</style>
 </body>
 </html>
